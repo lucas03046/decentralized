@@ -105,7 +105,6 @@ section[id] {
 .hero-photo {
   image-rendering: -webkit-optimize-contrast;
   filter: contrast(1.12) saturate(1.06) brightness(1.03);
-  transform: translateZ(0) scale(1.001);
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
 }
