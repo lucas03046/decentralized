@@ -148,7 +148,7 @@ export function Hero({ onProgress, introNonce = 0 }: Props) {
           height={591}
           decoding="async"
           fetchPriority="high"
-          className="hero-photo absolute inset-0 h-full w-full object-cover object-[41%_48%] max-md:scale-[1.45] md:object-[41%_46%] md:scale-100"
+          className="hero-photo absolute inset-0 h-full w-full object-cover object-[41%_46%] max-md:scale-[1.08] md:scale-100"
           style={{ opacity: photoOpacity }}
         />
         <div
