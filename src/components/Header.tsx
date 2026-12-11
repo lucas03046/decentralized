@@ -4,8 +4,6 @@ import { openWaitlist, scrollToId } from '../lib/scroll'
 const LINKS = [
   { href: '#shop', label: 'Drop' },
   { href: '#lookbook', label: 'Lookbook' },
-  { href: '#dispatches', label: 'Dispatches' },
-  { href: '#manifesto', label: 'Why' },
   { href: '#waitlist', label: 'Waitlist' },
 ]
 

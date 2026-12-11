@@ -6,8 +6,6 @@ import { Hero } from './components/Hero'
 import { Shop } from './components/Shop'
 import { ProductModal } from './components/ProductModal'
 import { Lookbook } from './components/Lookbook'
-import { Dispatches } from './components/Dispatches'
-import { Manifesto } from './components/Manifesto'
 import { DropSignup } from './components/DropSignup'
 import { Footer } from './components/Footer'
 
@@ -74,8 +72,6 @@ export default function App() {
             <Hero onProgress={onHeroProgress} introNonce={introNonce} />
             <Shop category={category} onCategory={setCategory} onOpen={setActiveId} />
             <Lookbook onOpen={setActiveId} />
-            <Dispatches />
-            <Manifesto />
             <DropSignup />
           </main>
           <Footer onBrowse={browse} />
