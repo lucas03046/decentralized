@@ -54,15 +54,12 @@ export function GarmentMockup({
       role="img"
       aria-label={label ?? (kind === 'hoodie' ? 'Hoodie mockup' : 'Tee mockup')}
     >
-      <div
-        className="absolute inset-0"
-        style={{ backgroundColor: bodyId === 'white' ? '#2a2a2a' : '#e8e4de' }}
-      />
+      <div className="absolute inset-0 bg-[#e8e8e8]" />
       <img
         src={src}
         alt=""
-        width={864}
-        height={1152}
+        width={1024}
+        height={1024}
         className="absolute inset-0 h-full w-full object-contain"
         draggable={false}
       />
