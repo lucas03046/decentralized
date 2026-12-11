@@ -17,16 +17,16 @@ type Props = {
 
 export function Shop({ onOpen }: Props) {
   return (
-    <section id="shop" className="bg-bone text-ink">
+    <section id="shop" className="bg-ink text-bone">
       <div className="px-5 pb-8 pt-12 md:px-8 md:pt-16">
-        <p className={`${eyebrow} text-ink/50`}>Drop 001</p>
+        <p className={`${eyebrow} text-bone/50`}>Drop 001</p>
         <h2 className="mt-3 font-display text-5xl leading-none tracking-wide md:text-7xl">
           100 limited. Plus NFT.
         </h2>
       </div>
       <div
         data-testid="shop-grid"
-        className="grid grid-cols-1 border-b border-t border-ink/15 sm:grid-cols-2"
+        className="grid grid-cols-1 border-b border-t border-bone/15 sm:grid-cols-2"
       >
         {products.map((product) => (
           <ProductCard key={product.id} product={product} onOpen={onOpen} />
@@ -43,10 +43,10 @@ function ProductCard({ product, onOpen }: { product: Product; onOpen: (id: strin
 
   return (
     <article
-      className="group relative flex h-full flex-col border-r border-ink/15 bg-bone sm:[&:nth-child(2n)]:border-r-0"
+      className="group relative flex h-full flex-col border-r border-bone/15 bg-ink sm:[&:nth-child(2n)]:border-r-0"
       data-testid={`card-${product.id}`}
     >
-      <div className="relative aspect-[4/5] overflow-hidden bg-[#cfcbc4]">
+      <div className="relative aspect-[4/5] overflow-hidden bg-[#1a1a1a]">
         <GarmentMockup
           kind={product.art}
           bodyId={previewBase}
@@ -55,12 +55,12 @@ function ProductCard({ product, onOpen }: { product: Product; onOpen: (id: strin
           print={print.hex}
           className="h-full w-full transition-transform duration-700 ease-out group-hover:scale-[1.02]"
         />
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 translate-y-full bg-ink py-2.5 text-center font-cond text-xs font-semibold uppercase tracking-[0.2em] text-bone transition-transform duration-300 group-hover:translate-y-0 group-focus-within:translate-y-0">
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 translate-y-full bg-bone py-2.5 text-center font-cond text-xs font-semibold uppercase tracking-[0.2em] text-ink transition-transform duration-300 group-hover:translate-y-0 group-focus-within:translate-y-0">
           Quick view
         </div>
       </div>
       <div className="flex flex-1 flex-col gap-2 p-3 md:p-4">
-        <div className="flex items-start justify-between gap-2 font-mono text-[10px] uppercase tracking-[0.12em] text-ink/55">
+        <div className="flex items-start justify-between gap-2 font-mono text-[10px] uppercase tracking-[0.12em] text-bone/55">
           <CipherText value={product.sku} />
           <span className="inline-flex items-center gap-1.5 text-right text-crimson">
             <span className="h-1.5 w-1.5 bg-signal" />
@@ -70,22 +70,22 @@ function ProductCard({ product, onOpen }: { product: Product; onOpen: (id: strin
         <h3 className="font-display text-[1.65rem] leading-[0.86] tracking-wide md:text-[1.85rem]">
           {product.name}
         </h3>
-        <p className="font-cond text-sm uppercase tracking-[0.16em] text-ink/60">
+        <p className="font-cond text-sm uppercase tracking-[0.16em] text-bone/60">
           Colors
         </p>
         <div className="mt-auto flex items-center justify-between gap-3 pt-3">
-          <p className="font-mono text-[11px] tabular-nums text-ink/40">{formatPrice(product.price)}</p>
+          <p className="font-mono text-[11px] tabular-nums text-bone/40">{formatPrice(product.price)}</p>
           <div className="relative z-20 flex items-center gap-1.5">
             {BASE_COLORS.map((color) => (
               <span
                 key={color.id}
                 title={color.name}
-                className="h-4 w-4 border border-ink/30"
+                className="h-4 w-4 border border-bone/30"
                 style={{ backgroundColor: color.hex }}
               />
             ))}
             <span
-              className="h-4 w-4 border border-ink/30"
+              className="h-4 w-4 border border-bone/30"
               title="Blue print"
               style={{ backgroundColor: PRINT_COLORS.find((c) => c.id === 'blue')?.hex }}
             />
