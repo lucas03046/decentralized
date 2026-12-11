@@ -134,7 +134,7 @@ export function Hero({ onProgress }: Props) {
         <img
           src={SKYLINE_PHOTO}
           alt={SKYLINE_ALT}
-          width={3312}
+          width={2849}
           height={1516}
           decoding="async"
           fetchPriority="high"
