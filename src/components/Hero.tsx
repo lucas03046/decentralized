@@ -128,7 +128,12 @@ export function Hero({ onProgress, introNonce = 0 }: Props) {
   const logoOpacity = progress < 0.58 ? 1 : 1 - clamp((progress - 0.58) / 0.2)
   const recenterX = -(0.5 - ORIGIN_X) * logoW * scale * frameT
   const recenterY = -(0.5 - ORIGIN_Y) * logoH * scale * frameT
-  const shirtNudge = progress < 0.46 ? 0 : viewport.h * 0.015 * settleT
+  // Photo sits under the header (~3.25rem); settle the mark onto the tee there
+  const headerH = 52
+  const photoH = Math.min(viewport.h * 0.5, viewport.w * (591 / 1280))
+  const photoCenterY = headerH + photoH * 0.52
+  const settleY =
+    progress < 0.46 ? 0 : (photoCenterY - viewport.h / 2) * ease(settleT)
   const barOpacity = reduce ? 1 : progress < 0.84 ? 0 : clamp((progress - 0.84) / 0.16)
   const cueOpacity = progress < 0.04 ? 1 : 0
   // White intro → black field from the photo onward
@@ -149,7 +154,7 @@ export function Hero({ onProgress, introNonce = 0 }: Props) {
       >
         <h1 className="sr-only">DECENTRALIZE IT. Drop 001.</h1>
         <div
-          className="pointer-events-none absolute inset-0 flex items-center justify-center"
+          className="pointer-events-none absolute inset-x-0 top-0 flex justify-center pt-[3.25rem]"
           style={{ opacity: photoOpacity }}
         >
           <img
@@ -159,7 +164,7 @@ export function Hero({ onProgress, introNonce = 0 }: Props) {
             height={591}
             decoding="async"
             fetchPriority="high"
-            className="hero-photo max-h-[50vh] max-w-full object-contain"
+            className="hero-photo max-h-[50vh] w-full object-contain object-top"
           />
         </div>
         <div
@@ -169,7 +174,7 @@ export function Hero({ onProgress, introNonce = 0 }: Props) {
             left: `calc(50% - ${ORIGIN_X * 100}vw)`,
             top: `calc(50% - ${ORIGIN_Y * logoH}px)`,
             transformOrigin: `${ORIGIN_X * 100}% ${ORIGIN_Y * 100}%`,
-            transform: `translate3d(${recenterX}px, ${recenterY + shirtNudge}px, 0) scale(${scale})`,
+            transform: `translate3d(${recenterX}px, ${recenterY + settleY}px, 0) scale(${scale})`,
             opacity: logoOpacity,
             clipPath: clip,
             color: `rgb(${logoTone},${logoTone},${logoTone})`,
