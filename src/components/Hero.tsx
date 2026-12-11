@@ -14,6 +14,7 @@ const CLIP = {
   bottom: ((VB_H - E_SLICE.y1) / VB_H) * 100,
   left: (E_SLICE.x0 / VB_W) * 100,
 }
+const INTRO_MS = 2200
 
 type Props = {
   onProgress: (progress: number) => void
@@ -32,31 +33,70 @@ export function Hero({ onProgress }: Props) {
   useEffect(() => {
     const readViewport = () => setViewport({ w: window.innerWidth, h: window.innerHeight })
     readViewport()
+    window.addEventListener('resize', readViewport)
+
     if (reduce) {
       onProgressRef.current(1)
-      return
+      return () => window.removeEventListener('resize', readViewport)
     }
+
     let frame = 0
-    const measure = () => {
+    let introFrame = 0
+    let introFinished = false
+    const startedAt = performance.now()
+
+    const applyProgress = (next: number) => {
+      setProgress(next)
+      onProgressRef.current(next)
+    }
+
+    const syncScrollToProgress = (next: number) => {
+      const runway = runwayRef.current
+      if (!runway) return
+      const travel = Math.max(runway.offsetHeight - window.innerHeight, 0)
+      if (travel <= 0) return
+      window.scrollTo({ top: travel * next, behavior: 'auto' })
+    }
+
+    const measureFromScroll = () => {
       const runway = runwayRef.current
       if (!runway) return
       const travel = runway.offsetHeight - window.innerHeight
       const scrolled = Math.min(Math.max(-runway.getBoundingClientRect().top, 0), Math.max(travel, 0))
       const next = travel > 0 ? scrolled / travel : 1
-      setProgress(next)
-      onProgressRef.current(next)
+      applyProgress(next)
     }
+
     const onScroll = () => {
+      if (!introFinished) return
       cancelAnimationFrame(frame)
-      frame = requestAnimationFrame(measure)
+      frame = requestAnimationFrame(measureFromScroll)
     }
-    measure()
+
+    const runIntro = (now: number) => {
+      const t = clamp((now - startedAt) / INTRO_MS)
+      const next = ease(t)
+      applyProgress(next)
+      syncScrollToProgress(next)
+      if (t < 1) {
+        introFrame = requestAnimationFrame(runIntro)
+        return
+      }
+      introFinished = true
+      syncScrollToProgress(1)
+      applyProgress(1)
+    }
+
+    introFrame = requestAnimationFrame(runIntro)
     window.addEventListener('scroll', onScroll, { passive: true })
     window.addEventListener('resize', onScroll)
+
     return () => {
       cancelAnimationFrame(frame)
+      cancelAnimationFrame(introFrame)
       window.removeEventListener('scroll', onScroll)
       window.removeEventListener('resize', onScroll)
+      window.removeEventListener('resize', readViewport)
     }
   }, [reduce])
 
