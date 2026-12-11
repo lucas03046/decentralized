@@ -48,7 +48,7 @@ export function Header({ menuOpen, onMenuToggle }: Props) {
       <header className="border-b border-bone/10 bg-ink text-bone">
         <div className="flex items-center justify-between gap-3 px-4 py-3 md:px-8">
           <a href="#top" className="shrink-0" aria-label="DECENTRALIZED home" onClick={goHome}>
-            <LogoWord className="block h-3.5 w-auto shrink-0 text-bone sm:h-4 md:h-[17px]" />
+            <LogoWord className="block h-4 w-auto shrink-0 text-bone sm:h-5 md:h-6" />
           </a>
           <nav className="hidden items-center gap-7 lg:flex" aria-label="Primary">
             {LINKS.map((link) => (
