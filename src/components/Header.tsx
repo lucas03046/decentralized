@@ -13,9 +13,10 @@ const LINKS = [
 type Props = {
   menuOpen: boolean
   onMenuToggle: () => void
+  onHome: () => void
 }
 
-export function Header({ menuOpen, onMenuToggle }: Props) {
+export function Header({ menuOpen, onMenuToggle, onHome }: Props) {
   function onNavigate(event: MouseEvent<HTMLAnchorElement>) {
     const href = event.currentTarget.getAttribute('href')
     if (!href) return
@@ -28,11 +29,12 @@ export function Header({ menuOpen, onMenuToggle }: Props) {
   }
 
   function goHome(event: MouseEvent<HTMLAnchorElement>) {
-    if (!menuOpen) return
     event.preventDefault()
-    document.body.style.overflow = ''
-    onMenuToggle()
-    requestAnimationFrame(() => scrollToId('top'))
+    if (menuOpen) {
+      document.body.style.overflow = ''
+      onMenuToggle()
+    }
+    onHome()
   }
 
   function join() {

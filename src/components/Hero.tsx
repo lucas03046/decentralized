@@ -18,9 +18,11 @@ const INTRO_MS = 2200
 
 type Props = {
   onProgress: (progress: number) => void
+  /** Bump to replay the logo intro and settle back on the landing view. */
+  introNonce?: number
 }
 
-export function Hero({ onProgress }: Props) {
+export function Hero({ onProgress, introNonce = 0 }: Props) {
   const runwayRef = useRef<HTMLElement>(null)
   const reduce = useRef(
     typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches,
@@ -36,7 +38,13 @@ export function Hero({ onProgress }: Props) {
     window.addEventListener('resize', readViewport)
 
     if (reduce) {
+      setProgress(1)
       onProgressRef.current(1)
+      const runway = runwayRef.current
+      if (runway) {
+        const travel = Math.max(runway.offsetHeight - window.innerHeight, 0)
+        window.scrollTo({ top: travel, behavior: 'auto' })
+      }
       return () => window.removeEventListener('resize', readViewport)
     }
 
@@ -87,6 +95,9 @@ export function Hero({ onProgress }: Props) {
       applyProgress(1)
     }
 
+    // Restart from the top of the hero runway, then play the logo intro.
+    applyProgress(0)
+    syncScrollToProgress(0)
     introFrame = requestAnimationFrame(runIntro)
     window.addEventListener('scroll', onScroll, { passive: true })
     window.addEventListener('resize', onScroll)
@@ -98,7 +109,7 @@ export function Hero({ onProgress }: Props) {
       window.removeEventListener('resize', onScroll)
       window.removeEventListener('resize', readViewport)
     }
-  }, [reduce])
+  }, [reduce, introNonce])
 
   const logoW = viewport.w
   const logoH = logoW * (VB_H / VB_W)
