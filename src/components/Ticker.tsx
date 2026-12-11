@@ -4,8 +4,8 @@ const ITEMS = [
   'Single point of failure',
   'Drop 001 // the signal',
   'No switch for everyone',
-  'Singapore // Lisbon // Berlin',
-  'Power at the edge',
+  'No single point',
+  'Spread the nodes',
   'SHA-256 // 175D16F5',
 ]
 

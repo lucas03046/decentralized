@@ -9,7 +9,7 @@ const CHANNELS = [
   {
     href: 'https://instagram.com',
     label: 'Instagram',
-    note: 'Night cuts. Cities. The edge in frame.',
+    note: 'Night cuts. The signal in frame.',
   },
   {
     href: 'https://www.youtube.com',

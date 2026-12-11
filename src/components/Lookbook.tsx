@@ -19,7 +19,7 @@ export function Lookbook({ onOpen }: Props) {
             className="photo-grade absolute inset-0 h-full w-full object-cover"
           />
           <p className="absolute bottom-4 left-4 bg-ink/80 px-2.5 py-1.5 font-mono text-[10px] uppercase tracking-[0.16em]">
-            Lisbon // no permission
+            No permission // the cut
           </p>
         </div>
         <div className="flex flex-col justify-between gap-10 border-white/10 px-5 py-10 md:px-8 md:py-12 lg:col-span-5 lg:border-l">
@@ -27,23 +27,23 @@ export function Lookbook({ onOpen }: Props) {
           <div>
             <LogoMark className="block h-auto w-full max-w-sm text-bone" />
             <p className="mt-6 max-w-xs font-display text-4xl leading-[0.9] tracking-wide">
-              The city doesn’t need a center.
+              The network doesn’t need a center.
             </p>
           </div>
-          <p className={`${eyebrow} text-mute`}>Singapore was last night</p>
+          <p className={`${eyebrow} text-mute`}>The signal keeps moving</p>
         </div>
       </div>
       <div className="grid border-t border-white/10 md:grid-cols-2">
         <div className="relative min-h-[420px] md:border-r md:border-white/10">
           <img
             src={STREET_PHOTO}
-            alt="White DECENTRALIZED tee on a Lisbon shopping street, tram tracks in the cobbles."
+            alt="White DECENTRALIZED tee worn from behind, stacked-slice back print in frame."
             width={828}
             height={1096}
             className="photo-grade absolute inset-0 h-full w-full object-cover"
           />
           <p className="absolute bottom-4 left-4 bg-ink/80 px-2.5 py-1.5 font-mono text-[10px] uppercase tracking-[0.16em]">
-            Lisbon // the street
+            Frame // the walk
           </p>
         </div>
         <div className="relative min-h-[420px]">
