@@ -87,9 +87,11 @@ function ProductCard({ product, onOpen }: { product: Product; onOpen: (id: strin
       className="group relative flex h-full flex-col border-r border-ink/15 bg-bone sm:[&:nth-child(2n)]:border-r-0"
       data-testid={`card-${product.id}`}
     >
-      <div className="relative aspect-[4/5] overflow-hidden">
+      <div className="relative aspect-[4/5] overflow-hidden bg-[#cfcbc4]">
         <GarmentMockup
           kind={product.art}
+          bodyId={previewBase}
+          printId={print.id}
           body={body.hex}
           print={print.hex}
           className="h-full w-full transition-transform duration-700 ease-out group-hover:scale-[1.02]"

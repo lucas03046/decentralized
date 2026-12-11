@@ -79,12 +79,14 @@ export function ProductModal({ productId, onClose, onSwitch }: Props) {
         data-testid="product-modal"
         className="relative grid max-h-[100dvh] w-full overflow-y-auto bg-bone text-ink md:max-h-[92dvh] md:max-w-5xl md:grid-cols-2"
       >
-        <div className="relative flex min-h-[360px] items-center justify-center bg-[#bdb8b0] md:min-h-[640px]">
+        <div className="relative min-h-[360px] bg-[#cfcbc4] md:min-h-[640px]">
           <GarmentMockup
             kind={product.art}
+            bodyId={baseId}
+            printId={activePrint.id}
             body={base.hex}
             print={activePrint.hex}
-            className="h-auto max-h-[92%] w-full max-w-md"
+            className="absolute inset-0 h-full w-full"
             label={`${product.name}, ${base.name} body, ${activePrint.name} print`}
           />
         </div>
