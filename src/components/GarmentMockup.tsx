@@ -70,21 +70,21 @@ function HoodieBody({ fill, shade, rib }: { fill: string; shade: string; rib: st
         d="M158 132 Q200 92 242 132 Q232 160 200 168 Q168 160 158 132 Z"
         fill={fill}
       />
-      {/* Body + sleeves */}
+      {/* Body + long sleeves */}
       <path
-        d="M128 168 L70 198 L98 268 L128 240 L128 418 Q128 452 200 452 Q272 452 272 418 L272 240 L302 268 L330 198 L272 168 L248 178 L200 186 L152 178 Z"
+        d="M128 170 L62 198 L78 360 L112 360 L124 250 L124 418 Q124 452 200 452 Q276 452 276 418 L276 250 L288 360 L322 360 L338 198 L272 170 L248 180 L200 188 L152 180 Z"
         fill={fill}
       />
-      <path d="M152 178 L200 186 L248 178 L248 196 Q200 210 152 196 Z" fill={shade} opacity="0.55" />
+      <path d="M152 180 L200 188 L248 180 L248 198 Q200 212 152 198 Z" fill={shade} opacity="0.55" />
       {/* Kangaroo pocket */}
       <path d="M148 318 H252 V372 Q200 386 148 372 Z" fill={shade} opacity="0.7" />
       <path d="M148 318 H252" fill="none" stroke={rib} strokeWidth="2" />
       {/* Ribs */}
-      <rect x="128" y="418" width="144" height="24" rx="3" fill={rib} />
-      <rect x="70" y="248" width="28" height="20" rx="3" fill={rib} />
-      <rect x="302" y="248" width="28" height="20" rx="3" fill={rib} />
-      <path d="M70 198 L98 268 L112 258 L86 204 Z" fill={shade} />
-      <path d="M330 198 L302 268 L288 258 L314 204 Z" fill={shade} />
+      <rect x="124" y="418" width="152" height="24" rx="3" fill={rib} />
+      <rect x="78" y="348" width="34" height="18" rx="3" fill={rib} />
+      <rect x="288" y="348" width="34" height="18" rx="3" fill={rib} />
+      <path d="M62 198 L78 360 L92 360 L78 210 Z" fill={shade} />
+      <path d="M338 198 L322 360 L308 360 L322 210 Z" fill={shade} />
       <path d="M186 168 Q200 188 214 168" fill="none" stroke={rib} strokeWidth="3" />
     </g>
   )
