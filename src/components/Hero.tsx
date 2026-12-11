@@ -115,7 +115,8 @@ export function Hero({ onProgress, introNonce = 0 }: Props) {
   const eWidth = logoW * ((E_SLICE.x1 - E_SLICE.x0) / VB_W)
   const scale0 = (viewport.w * 0.42) / eWidth
   const scaleMid = Math.min(0.82, (viewport.h * 0.72) / logoH)
-  const scaleEnd = (viewport.w * 0.2) / logoW
+  // Settle onto the tee print inside the half-height photo frame
+  const scaleEnd = (viewport.w * 0.12) / logoW
   const zoomT = clamp(progress / 0.42)
   const settleT = clamp((progress - 0.42) / 0.58)
   const scale =
@@ -127,7 +128,7 @@ export function Hero({ onProgress, introNonce = 0 }: Props) {
   const logoOpacity = progress < 0.58 ? 1 : 1 - clamp((progress - 0.58) / 0.2)
   const recenterX = -(0.5 - ORIGIN_X) * logoW * scale * frameT
   const recenterY = -(0.5 - ORIGIN_Y) * logoH * scale * frameT
-  const shirtDrop = progress < 0.46 ? 0 : viewport.h * 0.16 * settleT
+  const shirtNudge = progress < 0.46 ? 0 : viewport.h * 0.015 * settleT
   const barOpacity = reduce ? 1 : progress < 0.84 ? 0 : clamp((progress - 0.84) / 0.16)
   const cueOpacity = progress < 0.04 ? 1 : 0
 
@@ -141,16 +142,20 @@ export function Hero({ onProgress, introNonce = 0 }: Props) {
     >
       <div className="sticky top-0 h-screen overflow-hidden bg-white text-[#050505]">
         <h1 className="sr-only">DECENTRALIZE IT. Drop 001.</h1>
-        <img
-          src={SKYLINE_PHOTO}
-          alt={SKYLINE_ALT}
-          width={1280}
-          height={591}
-          decoding="async"
-          fetchPriority="high"
-          className="hero-photo absolute inset-0 h-full w-full object-cover object-[41%_46%] max-md:scale-[1.08] md:scale-100"
+        <div
+          className="pointer-events-none absolute inset-0 flex items-center justify-center"
           style={{ opacity: photoOpacity }}
-        />
+        >
+          <img
+            src={SKYLINE_PHOTO}
+            alt={SKYLINE_ALT}
+            width={1280}
+            height={591}
+            decoding="async"
+            fetchPriority="high"
+            className="hero-photo max-h-[50vh] max-w-full object-contain"
+          />
+        </div>
         <div
           className="absolute will-change-transform"
           style={{
@@ -158,7 +163,7 @@ export function Hero({ onProgress, introNonce = 0 }: Props) {
             left: `calc(50% - ${ORIGIN_X * 100}vw)`,
             top: `calc(50% - ${ORIGIN_Y * logoH}px)`,
             transformOrigin: `${ORIGIN_X * 100}% ${ORIGIN_Y * 100}%`,
-            transform: `translate3d(${recenterX}px, ${recenterY + shirtDrop}px, 0) scale(${scale})`,
+            transform: `translate3d(${recenterX}px, ${recenterY + shirtNudge}px, 0) scale(${scale})`,
             opacity: logoOpacity,
             clipPath: clip,
           }}
