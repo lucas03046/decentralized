@@ -8,8 +8,8 @@ type Props = {
 
 const SHOP_LINKS: { id: FilterId; label: string }[] = [
   { id: 'all', label: 'The drop' },
-  { id: 'tees', label: 'Tees' },
-  { id: 'hoodies', label: 'Hoodie' },
+  { id: 'tees', label: 'Matrix Tee' },
+  { id: 'hoodies', label: 'Matrix Hoodie' },
 ]
 
 const CHANNELS = [

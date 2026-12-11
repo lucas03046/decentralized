@@ -10,8 +10,8 @@ import { useEffect, useState } from 'react'
 
 const FILTERS: { id: FilterId; label: string }[] = [
   { id: 'all', label: 'All' },
-  { id: 'tees', label: 'Tees' },
-  { id: 'hoodies', label: 'Hoodies' },
+  { id: 'tees', label: 'Matrix Tee' },
+  { id: 'hoodies', label: 'Matrix Hoodie' },
 ]
 
 type Props = {
@@ -31,7 +31,7 @@ export function Shop({ category, onCategory, onOpen }: Props) {
         <div className="mt-3 flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <h2 className="font-display text-6xl leading-none tracking-wide md:text-8xl">Drop 001</h2>
           <p className="max-w-xs font-display text-3xl leading-none tracking-wide text-ink/80">
-            Built for when the center doesn’t hold.
+            Matrix Tee. Matrix Hoodie. Colorways next.
           </p>
         </div>
       </div>
@@ -61,7 +61,7 @@ export function Shop({ category, onCategory, onOpen }: Props) {
       </div>
       <div
         data-testid="shop-grid"
-        className="grid grid-cols-2 border-b border-ink/15 lg:grid-cols-4"
+        className="grid grid-cols-1 border-b border-ink/15 sm:grid-cols-2"
       >
         {visible.map((product) => (
           <ProductCard key={product.id} product={product} onOpen={onOpen} />
@@ -75,7 +75,7 @@ function ProductCard({ product, onOpen }: { product: Product; onOpen: (id: strin
   const family = familyOf(product)
   return (
     <article
-      className="group relative flex h-full flex-col border-r border-ink/15 bg-bone max-lg:[&:nth-child(2n)]:border-r-0 lg:[&:nth-child(4n)]:border-r-0"
+      className="group relative flex h-full flex-col border-r border-ink/15 bg-bone sm:[&:nth-child(2n)]:border-r-0"
       data-testid={`card-${product.id}`}
     >
       <div className="relative aspect-[4/5] overflow-hidden bg-[#cfcbc4]">
@@ -105,24 +105,30 @@ function ProductCard({ product, onOpen }: { product: Product; onOpen: (id: strin
         <p className="font-cond text-sm uppercase tracking-[0.16em] text-ink/60">{product.color}</p>
         <div className="mt-auto flex items-center justify-between pt-3">
           <p className="font-mono text-[11px] tabular-nums text-ink/40">{formatPrice(product.price)}</p>
-          <div className="relative z-20 flex items-center gap-1.5">
-            {family.map((item) => (
-              <button
-                key={item.id}
-                type="button"
-                title={item.color}
-                aria-label={`View ${item.name} in ${item.color}`}
-                aria-pressed={item.id === product.id}
-                onClick={() => onOpen(item.id)}
-                className={`h-4 w-4 border ${
-                  item.id === product.id
-                    ? 'border-ink ring-1 ring-ink ring-offset-2 ring-offset-bone'
-                    : 'border-ink/30'
-                }`}
-                style={{ backgroundColor: item.swatch }}
-              />
-            ))}
-          </div>
+          {!product.colorwaysPending && family.length > 1 ? (
+            <div className="relative z-20 flex items-center gap-1.5">
+              {family.map((item) => (
+                <button
+                  key={item.id}
+                  type="button"
+                  title={item.color}
+                  aria-label={`View ${item.name} in ${item.color}`}
+                  aria-pressed={item.id === product.id}
+                  onClick={() => onOpen(item.id)}
+                  className={`h-4 w-4 border ${
+                    item.id === product.id
+                      ? 'border-ink ring-1 ring-ink ring-offset-2 ring-offset-bone'
+                      : 'border-ink/30'
+                  }`}
+                  style={{ backgroundColor: item.swatch }}
+                />
+              ))}
+            </div>
+          ) : (
+            <p className="relative z-20 font-mono text-[10px] uppercase tracking-[0.12em] text-ink/40">
+              TBA
+            </p>
+          )}
         </div>
       </div>
       <button

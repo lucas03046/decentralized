@@ -81,28 +81,35 @@ export function ProductModal({ productId, onClose, onSwitch }: Props) {
 
           <div className="mt-6">
             <p className={`${eyebrow} text-ink/45`}>Color</p>
-            <div className="mt-2 flex flex-wrap gap-2">
-              {family.map((item) => {
-                const active = item.id === product.id
-                return (
-                  <button
-                    key={item.id}
-                    type="button"
-                    aria-pressed={active}
-                    onClick={() => onSwitch(item.id)}
-                    className={`inline-flex items-center gap-2 border px-3 py-2 font-cond text-sm font-semibold uppercase tracking-[0.14em] ${
-                      active ? 'border-ink bg-ink text-bone' : 'border-ink/20 hover:border-ink'
-                    }`}
-                  >
-                    <span
-                      className="h-3 w-3 border border-current"
-                      style={{ backgroundColor: item.swatch }}
-                    />
-                    {item.color}
-                  </button>
-                )
-              })}
-            </div>
+            {product.colorwaysPending ? (
+              <p className="mt-2 max-w-sm text-sm leading-relaxed text-ink/70">
+                Colorways for the Matrix Tee and Matrix Hoodie land next. Join the waitlist — you’ll
+                get them first.
+              </p>
+            ) : (
+              <div className="mt-2 flex flex-wrap gap-2">
+                {family.map((item) => {
+                  const active = item.id === product.id
+                  return (
+                    <button
+                      key={item.id}
+                      type="button"
+                      aria-pressed={active}
+                      onClick={() => onSwitch(item.id)}
+                      className={`inline-flex items-center gap-2 border px-3 py-2 font-cond text-sm font-semibold uppercase tracking-[0.14em] ${
+                        active ? 'border-ink bg-ink text-bone' : 'border-ink/20 hover:border-ink'
+                      }`}
+                    >
+                      <span
+                        className="h-3 w-3 border border-current"
+                        style={{ backgroundColor: item.swatch }}
+                      />
+                      {item.color}
+                    </button>
+                  )
+                })}
+              </div>
+            )}
           </div>
 
           <div className="mt-6">
