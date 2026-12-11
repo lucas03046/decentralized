@@ -60,16 +60,12 @@ export const TEE_PHOTO = '/print-detail.webp'
 export const HERO_PHOTO = '/night-walk.webp'
 export const STREET_PHOTO = '/night-frame.webp'
 export const SKYLINE_PHOTO = '/night-skyline.webp'
-export const HERO_VIDEO = '/hero-hoodies.mp4'
-export const HERO_VIDEO_POSTER = '/hero-hoodies-poster.jpg'
 export const TEE_ALT =
   'Back of a white T-shirt with the black DECENTRALIZED stacked-slice graphic.'
 export const HERO_ALT =
   'Person from behind in a white DECENTRALIZED tee, walking at night.'
 export const SKYLINE_ALT =
   'Person in a white DECENTRALIZED tee facing lights at night.'
-export const HERO_VIDEO_ALT =
-  'Three people in DECENTRALIZED hoodies facing a city skyline at night.'
 
 export const charts: Record<
   ChartKind,
