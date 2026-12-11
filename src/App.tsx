@@ -11,7 +11,6 @@ import { Footer } from './components/Footer'
 
 export default function App() {
   const [menuOpen, setMenuOpen] = useState(false)
-  const [category, setCategory] = useState<FilterId>('all')
   const [activeId, setActiveId] = useState<string | null>(null)
   const [heroProgress, setHeroProgress] = useState(0)
   const [introNonce, setIntroNonce] = useState(0)
@@ -42,8 +41,7 @@ export default function App() {
     return () => window.removeEventListener('keydown', onKey)
   }, [activeId, menuOpen])
 
-  function browse(next: FilterId) {
-    setCategory(next)
+  function browse(_next: FilterId) {
     setMenuOpen(false)
     scrollToId('shop')
   }
@@ -54,7 +52,7 @@ export default function App() {
         href="#shop"
         className="absolute left-3 top-3 z-[90] -translate-y-24 bg-signal px-3 py-2 font-mono text-[11px] font-medium uppercase tracking-[0.16em] text-ink focus:translate-y-0"
       >
-        Skip to the drop
+        Skip to Drop 001
       </a>
       <div
         className="fixed inset-x-0 top-0 z-50"
@@ -70,7 +68,7 @@ export default function App() {
         <div inert={menuOpen || undefined}>
           <main>
             <Hero onProgress={onHeroProgress} introNonce={introNonce} />
-            <Shop category={category} onCategory={setCategory} onOpen={setActiveId} />
+            <Shop onOpen={setActiveId} />
             <Lookbook onOpen={setActiveId} />
             <DropSignup />
           </main>

@@ -1,75 +1,34 @@
 import {
   BASE_COLORS,
-  EDITION_SIZE,
   PRINT_COLORS,
   defaultPrintForBase,
   formatPrice,
   getBaseColor,
   products,
-  type FilterId,
   type Product,
 } from '../data/products'
 import { eyebrow } from '../lib/styles'
 import { useEffect, useState } from 'react'
 import { GarmentMockup } from './GarmentMockup'
 
-const FILTERS: { id: FilterId; label: string }[] = [
-  { id: 'all', label: 'All' },
-  { id: 'tees', label: 'Matrix Tee' },
-  { id: 'hoodies', label: 'Matrix Hoodie' },
-]
-
 type Props = {
-  category: FilterId
-  onCategory: (category: FilterId) => void
   onOpen: (id: string) => void
 }
 
-export function Shop({ category, onCategory, onOpen }: Props) {
-  const visible =
-    category === 'all' ? products : products.filter((product) => product.category === category)
-
+export function Shop({ onOpen }: Props) {
   return (
     <section id="shop" className="bg-bone text-ink">
-      <div className="px-5 pb-2 pt-12 md:px-8 md:pt-16">
-        <p className={`${eyebrow} text-ink/50`}>The drop</p>
-        <div className="mt-3 flex flex-col justify-between gap-6 md:flex-row md:items-end">
-          <h2 className="font-display text-6xl leading-none tracking-wide md:text-8xl">Drop 001</h2>
-          <p className="max-w-sm font-display text-3xl leading-none tracking-wide text-ink/80">
-            One tee. One hoodie. Black or white body. Black, white, or blue print. Edition{' '}
-            {EDITION_SIZE} + NFT.
-          </p>
-        </div>
-      </div>
-      <div className="mt-6 flex gap-6 overflow-x-auto border-b border-ink/15 px-5 md:px-8">
-        {FILTERS.map((filter) => {
-          const count =
-            filter.id === 'all'
-              ? products.length
-              : products.filter((product) => product.category === filter.id).length
-          const selected = category === filter.id
-          return (
-            <button
-              key={filter.id}
-              type="button"
-              data-testid={`filter-${filter.id}`}
-              aria-pressed={selected}
-              onClick={() => onCategory(filter.id)}
-              className={`shrink-0 border-b-2 py-4 font-cond text-sm font-semibold uppercase tracking-[0.16em] ${
-                selected ? 'border-ember text-ink' : 'border-transparent text-ink/45 hover:text-ink'
-              }`}
-            >
-              {filter.label}
-              <span className="ml-2 font-mono text-[10px] tracking-normal text-ink/40">{count}</span>
-            </button>
-          )
-        })}
+      <div className="px-5 pb-8 pt-12 md:px-8 md:pt-16">
+        <p className={`${eyebrow} text-ink/50`}>Drop 001</p>
+        <h2 className="mt-3 font-display text-5xl leading-none tracking-wide md:text-7xl">
+          100 limited. Plus NFT.
+        </h2>
       </div>
       <div
         data-testid="shop-grid"
-        className="grid grid-cols-1 border-b border-ink/15 sm:grid-cols-2"
+        className="grid grid-cols-1 border-b border-t border-ink/15 sm:grid-cols-2"
       >
-        {visible.map((product) => (
+        {products.map((product) => (
           <ProductCard key={product.id} product={product} onOpen={onOpen} />
         ))}
       </div>

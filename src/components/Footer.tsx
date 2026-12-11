@@ -7,7 +7,7 @@ type Props = {
 }
 
 const SHOP_LINKS: { id: FilterId; label: string }[] = [
-  { id: 'all', label: 'The drop' },
+  { id: 'all', label: 'Drop 001' },
   { id: 'tees', label: 'Matrix Tee' },
   { id: 'hoodies', label: 'Matrix Hoodie' },
 ]

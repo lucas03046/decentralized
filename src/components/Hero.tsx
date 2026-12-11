@@ -151,7 +151,7 @@ export function Hero({ onProgress, introNonce = 0 }: Props) {
           height={1516}
           decoding="async"
           fetchPriority="high"
-          className="hero-photo absolute inset-0 h-full w-full object-cover object-center"
+          className="hero-photo absolute inset-0 h-full w-full object-cover object-[25%_48%] max-md:scale-[1.28] md:object-[32%_45%] lg:object-center lg:scale-100"
           style={{ opacity: photoOpacity }}
         />
         <div
@@ -196,7 +196,7 @@ export function Hero({ onProgress, introNonce = 0 }: Props) {
         >
           <div className="flex flex-col gap-3 bg-[#050505]/88 px-4 py-3 text-bone backdrop-blur-sm md:flex-row md:items-center md:justify-between">
             <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-bone/70">
-              Drop 001 // leave the center
+              Drop 001
             </p>
             <WaitlistForm
               source="hero"
