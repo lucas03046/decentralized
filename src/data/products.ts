@@ -65,7 +65,7 @@ export const TEE_ALT =
 export const HERO_ALT =
   'Person from behind in a white DECENTRALIZED tee, walking at night.'
 export const SKYLINE_ALT =
-  'Person in a white DECENTRALIZED tee facing lights at night.'
+  'Back of a white DECENTRALIZED tee facing the night skyline.'
 
 export const charts: Record<
   ChartKind,
