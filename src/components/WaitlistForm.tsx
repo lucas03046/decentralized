@@ -4,7 +4,6 @@ import {
   isValidEmail,
   latestEmail,
   matchingEntry,
-  passCode,
   readEntries,
   removeMatches,
   submitWaitlist,
@@ -73,10 +72,7 @@ export function WaitlistForm({
   if (saved && appearance === 'bar') {
     return (
       <div data-testid={`${testId}-success`} className="flex flex-wrap items-center gap-3">
-        <p className="font-mono text-[11px] uppercase tracking-[0.16em]">You’re in the signal</p>
-        <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-signal">
-          Pass // {passCode(saved.email, saved.submittedAt)}
-        </p>
+        <p className="font-mono text-[11px] uppercase tracking-[0.16em]">You’re on the list</p>
       </div>
     )
   }
@@ -85,13 +81,6 @@ export function WaitlistForm({
     return (
       <div data-testid={`${testId}-success`}>
         <p className="font-display text-5xl leading-[0.85] tracking-wide">You’re on the list</p>
-        <p className="mt-4 max-w-md text-base leading-relaxed">
-          We’ll write to {saved.email} when Drop 001 opens. One note. Early access only.
-        </p>
-        <p className="mt-4 inline-flex items-center gap-2 border border-signal/60 px-3 py-2 font-mono text-[11px] uppercase tracking-[0.14em] text-signal">
-          <span className="h-1.5 w-1.5 bg-signal" />
-          Pass // {passCode(saved.email, saved.submittedAt)}
-        </p>
         <button
           type="button"
           onClick={() => {
@@ -110,15 +99,7 @@ export function WaitlistForm({
   if (saved && appearance === 'product') {
     return (
       <div className="mt-6" data-testid={`${testId}-success`}>
-        <p className="font-display text-4xl leading-none tracking-wide">Noted</p>
-        <p className="mt-3 text-sm leading-relaxed text-ink/75">
-          We’ll write to {saved.email} about {saved.item}
-          {saved.size ? `, size ${saved.size}` : ''}.
-        </p>
-        <p className="mt-4 inline-flex items-center gap-2 border border-ink/30 px-3 py-2 font-mono text-[11px] uppercase tracking-[0.14em]">
-          <span className="h-1.5 w-1.5 bg-signal" />
-          Pass // {passCode(saved.email, saved.submittedAt)}
-        </p>
+        <p className="font-display text-4xl leading-none tracking-wide">You’re on the list</p>
         <button
           type="button"
           onClick={() => removeMatches(item, size)}

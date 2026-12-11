@@ -113,11 +113,11 @@ const hoodieSpecs = [
   { label: 'Care', value: 'Cold wash, low tumble' },
 ]
 
-/** Drop 001 lineup: one Matrix Tee + one Matrix Hoodie. */
+/** Drop 001 lineup: Tee + Hoodie. */
 export const products: Product[] = [
   {
     id: 'matrix-tee',
-    name: 'Matrix Tee',
+    name: 'Tee',
     color: 'White / Black',
     price: 72,
     category: 'tees',
@@ -126,8 +126,7 @@ export const products: Product[] = [
     swatch: '#F5F5F5',
     status: `Edition ${EDITION_SIZE}`,
     low: true,
-    blurb:
-      'Matrix Tee. Stacked-slice DECENTRALIZED back print — body in white or black, print in black, white, or blue. IT mark sits lower right. Edition of 100, each piece ships with a matching NFT.',
+    blurb: 'Tee. Stacked-slice DECENTRALIZED back print.',
     fitNote: 'Boxy fit. Dropped shoulder.',
     specs: teeSpecs,
     sizes: ['S', 'M', 'L', 'XL'],
@@ -139,7 +138,7 @@ export const products: Product[] = [
   },
   {
     id: 'matrix-hoodie',
-    name: 'Matrix Hoodie',
+    name: 'Hoodie',
     color: 'White / Black',
     price: 168,
     category: 'hoodies',
@@ -148,8 +147,7 @@ export const products: Product[] = [
     swatch: '#0A0A0A',
     status: `Edition ${EDITION_SIZE}`,
     low: true,
-    blurb:
-      'Matrix Hoodie. Same stacked-slice graphic on 460 GSM fleece. Body white or black, print black, white, or blue. IT mark lower right. Edition of 100 with NFT.',
+    blurb: 'Hoodie. Same stacked-slice graphic on heavy fleece.',
     fitNote: 'Boxy fit. Heavy fleece.',
     specs: hoodieSpecs,
     sizes: ['S', 'M', 'L', 'XL'],

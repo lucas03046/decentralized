@@ -52,7 +52,7 @@ export function GarmentMockup({
     <div
       className={`relative overflow-hidden ${className}`}
       role="img"
-      aria-label={label ?? (kind === 'hoodie' ? 'Matrix Hoodie mockup' : 'Matrix Tee mockup')}
+      aria-label={label ?? (kind === 'hoodie' ? 'Hoodie mockup' : 'Tee mockup')}
     >
       <div
         className="absolute inset-0"

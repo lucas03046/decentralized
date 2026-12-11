@@ -74,14 +74,8 @@ export async function submitWaitlist(input: {
   if (input.item) payload.item = input.item
   if (input.size) payload.size = input.size
 
-  const endpoint = import.meta.env.VITE_WAITLIST_ENDPOINT?.trim()
-  if (!endpoint) {
-    persist(payload)
-    return { ok: true, mode: 'local' }
-  }
-
   try {
-    const response = await fetch(endpoint, {
+    const response = await fetch('/api/waitlist', {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
@@ -90,7 +84,11 @@ export async function submitWaitlist(input: {
       body: JSON.stringify(payload),
     })
     if (!response.ok) {
-      return { ok: false, error: 'The list didn’t take that. Try again in a moment.' }
+      const data = (await response.json().catch(() => null)) as { error?: string } | null
+      return {
+        ok: false,
+        error: data?.error || 'The list didn’t take that. Try again in a moment.',
+      }
     }
     persist(payload)
     return { ok: true, mode: 'remote' }

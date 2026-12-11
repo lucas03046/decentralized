@@ -71,7 +71,7 @@ function ProductCard({ product, onOpen }: { product: Product; onOpen: (id: strin
           {product.name}
         </h3>
         <p className="font-cond text-sm uppercase tracking-[0.16em] text-ink/60">
-          Black / white · print black / white / blue · NFT
+          Colors
         </p>
         <div className="mt-auto flex items-center justify-between gap-3 pt-3">
           <p className="font-mono text-[11px] tabular-nums text-ink/40">{formatPrice(product.price)}</p>

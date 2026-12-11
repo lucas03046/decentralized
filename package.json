@@ -4,24 +4,31 @@
   "version": "1.0.0",
   "type": "module",
   "scripts": {
-    "dev": "vite --host 127.0.0.1 --port 4317 --strictPort",
-    "build": "tsc --noEmit && vite build",
-    "start": "serve -s dist -l tcp://0.0.0.0:${PORT:-8080}",
+    "dev": "tsx server/index.ts",
+    "build": "tsc --noEmit && vite build && node scripts/migrate.mjs",
+    "start": "NODE_ENV=production tsx server/index.ts",
     "preview": "vite preview --host 127.0.0.1 --port 4318 --strictPort"
   },
   "dependencies": {
+    "@electric-sql/pglite": "^0.6.3",
     "@fontsource/bebas-neue": "^5.2.7",
     "@fontsource/ibm-plex-mono": "^5.2.7",
+    "@hono/node-server": "^2.1.11",
+    "hono": "^5.0.1",
+    "pg": "^8.23.1",
     "react": "^19.2.0",
     "react-dom": "^19.2.0",
     "serve": "^14.2.5"
   },
   "devDependencies": {
     "@tailwindcss/vite": "^4.1.17",
+    "@types/node": "^26.6.12",
+    "@types/pg": "^8.23.1",
     "@types/react": "^19.2.7",
     "@types/react-dom": "^19.2.3",
     "@vitejs/plugin-react": "^5.1.1",
     "tailwindcss": "^4.1.17",
+    "tsx": "^4.23.15",
     "typescript": "^5.9.3",
     "vite": "^7.2.7"
   }

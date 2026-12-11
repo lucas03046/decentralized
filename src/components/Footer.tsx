@@ -8,8 +8,8 @@ type Props = {
 
 const SHOP_LINKS: { id: FilterId; label: string }[] = [
   { id: 'all', label: 'Drop 001' },
-  { id: 'tees', label: 'Matrix Tee' },
-  { id: 'hoodies', label: 'Matrix Hoodie' },
+  { id: 'tees', label: 'Tee' },
+  { id: 'hoodies', label: 'Hoodie' },
 ]
 
 export function Footer({ onBrowse }: Props) {
@@ -19,12 +19,9 @@ export function Footer({ onBrowse }: Props) {
       <div className="grid gap-10 px-5 py-14 md:grid-cols-2 md:px-8 lg:grid-cols-3">
         <div>
           <LogoMark className="block h-16 w-auto text-bone" />
-          <p className="mt-5 max-w-xs text-sm leading-relaxed text-bone/70">
-            Drop 001. Matrix Tee and Matrix Hoodie — power at the edge.
-          </p>
         </div>
         <div>
-          <h2 className={eyebrow}>Drop</h2>
+          <h2 className={eyebrow}>Shop</h2>
           <ul className="mt-4 space-y-2">
             {SHOP_LINKS.map((link) => (
               <li key={link.id}>
@@ -39,17 +36,11 @@ export function Footer({ onBrowse }: Props) {
             ))}
           </ul>
         </div>
-        <div id="sizing">
-          <h2 className={eyebrow}>Sizing</h2>
-          <p className="mt-4 text-sm leading-relaxed text-bone/70">
-            Cut boxy. Size down if you want it closer. Measures sit on each piece.
+        <div>
+          <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-bone/45">
+            © {year} DECENTRALIZED
           </p>
         </div>
-      </div>
-      <div className="border-t border-bone/15 px-5 py-5 md:px-8">
-        <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-bone/50">
-          © {year} DECENTRALIZED. Power at the edge.
-        </p>
       </div>
     </footer>
   )
