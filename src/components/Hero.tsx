@@ -131,6 +131,9 @@ export function Hero({ onProgress, introNonce = 0 }: Props) {
   const shirtNudge = progress < 0.46 ? 0 : viewport.h * 0.015 * settleT
   const barOpacity = reduce ? 1 : progress < 0.84 ? 0 : clamp((progress - 0.84) / 0.16)
   const cueOpacity = progress < 0.04 ? 1 : 0
+  // White intro → black field from the photo onward
+  const fieldTone = Math.round(lerp(255, 5, ease(photoOpacity)))
+  const logoTone = Math.round(lerp(5, 245, ease(photoOpacity)))
 
   return (
     <section
@@ -140,7 +143,10 @@ export function Hero({ onProgress, introNonce = 0 }: Props) {
       data-progress={progress.toFixed(3)}
       className={reduce ? 'relative h-screen' : 'relative h-[270vh]'}
     >
-      <div className="sticky top-0 h-screen overflow-hidden bg-white text-[#050505]">
+      <div
+        className="sticky top-0 h-screen overflow-hidden"
+        style={{ backgroundColor: `rgb(${fieldTone},${fieldTone},${fieldTone})`, color: `rgb(${logoTone},${logoTone},${logoTone})` }}
+      >
         <h1 className="sr-only">DECENTRALIZE IT. Drop 001.</h1>
         <div
           className="pointer-events-none absolute inset-0 flex items-center justify-center"
@@ -166,9 +172,10 @@ export function Hero({ onProgress, introNonce = 0 }: Props) {
             transform: `translate3d(${recenterX}px, ${recenterY + shirtNudge}px, 0) scale(${scale})`,
             opacity: logoOpacity,
             clipPath: clip,
+            color: `rgb(${logoTone},${logoTone},${logoTone})`,
           }}
         >
-          <LogoMark className="block h-auto w-full text-[#050505]" />
+          <LogoMark className="block h-auto w-full" />
         </div>
         <p
           className="pointer-events-none absolute inset-x-0 bottom-8 text-center font-mono text-[10px] uppercase tracking-[0.28em] text-[#050505]/55"
