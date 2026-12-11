@@ -131,8 +131,8 @@ export function Hero({ onProgress, introNonce = 0 }: Props) {
   const shirtDrop = progress < 0.46 ? 0 : viewport.h * 0.16 * settleT
   const barOpacity = reduce ? 1 : progress < 0.84 ? 0 : clamp((progress - 0.84) / 0.16)
   const cueOpacity = progress < 0.04 ? 1 : 0
-  // Attached sliced wordmark fades in on the photo, sits under the chrome.
-  const cornerOpacity = reduce ? 1 : progress < 0.5 ? 0 : clamp((progress - 0.5) / 0.22)
+  // Hero wordmark: keep the settled size + soft transparency from the reference.
+  const cornerOpacity = reduce ? 0.88 : progress < 0.5 ? 0 : 0.88 * clamp((progress - 0.5) / 0.22)
 
   return (
     <section
@@ -157,16 +157,16 @@ export function Hero({ onProgress, introNonce = 0 }: Props) {
         <div
           className="pointer-events-none absolute left-4 z-30 sm:left-6 md:left-8"
           style={{
-            top: barOpacity > 0.35 ? '4.25rem' : '1.1rem',
+            top: barOpacity > 0.35 ? '4.5rem' : '1.15rem',
             opacity: cornerOpacity,
           }}
         >
           <img
-            src="/logo-slice.webp"
+            src="/logo-hero.webp"
             alt=""
-            width={340}
-            height={120}
-            className="block h-10 w-auto sm:h-11 md:h-13 lg:h-14"
+            width={297}
+            height={76}
+            className="block h-12 w-auto sm:h-14 md:h-16 lg:h-[4.75rem]"
             draggable={false}
           />
         </div>

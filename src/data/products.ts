@@ -1,11 +1,12 @@
 export type Category = 'tees' | 'hoodies'
 export type FilterId = 'all' | Category
-export type ArtKind = 'photo' | 'tee' | 'hoodie'
+export type ArtKind = 'tee' | 'hoodie'
 export type ChartKind = 'tee' | 'hoodie'
 export type BaseColorId = 'white' | 'black'
+export type PrintColorId = 'black' | 'white' | 'blue'
 
 export type PrintColor = {
-  id: string
+  id: PrintColorId
   name: string
   hex: string
 }
@@ -33,9 +34,6 @@ export type Product = {
   sizes: string[]
   chart: ChartKind | null
   art: ArtKind
-  image: string
-  images: Record<BaseColorId, string>
-  focus: string
   signal?: boolean
   fill: string
   echo: string
@@ -48,45 +46,15 @@ export const BASE_COLORS: BaseColor[] = [
   { id: 'black', name: 'Black', hex: '#0A0A0A' },
 ]
 
-/** Back-print ink — 32 colors for Drop 001. */
+/** Back-print inks: black, white, and the attached teal/blue. */
 export const PRINT_COLORS: PrintColor[] = [
-  { id: 'ink', name: 'Ink', hex: '#050505' },
-  { id: 'bone', name: 'Bone', hex: '#F4F1EA' },
-  { id: 'ash', name: 'Ash', hex: '#B8B4AD' },
-  { id: 'slate', name: 'Slate', hex: '#6E6A64' },
-  { id: 'signal', name: 'Signal', hex: '#C8F000' },
-  { id: 'ember', name: 'Ember', hex: '#E85D04' },
-  { id: 'crimson', name: 'Crimson', hex: '#C1121F' },
-  { id: 'rust', name: 'Rust', hex: '#9C2E1E' },
-  { id: 'clay', name: 'Clay', hex: '#A47148' },
-  { id: 'sand', name: 'Sand', hex: '#D6C3A3' },
-  { id: 'olive', name: 'Olive', hex: '#5C6B3A' },
-  { id: 'moss', name: 'Moss', hex: '#3F5E46' },
-  { id: 'forest', name: 'Forest', hex: '#1F3D2B' },
-  { id: 'teal', name: 'Teal', hex: '#1A6B63' },
-  { id: 'aqua', name: 'Aqua', hex: '#3DB8A8' },
-  { id: 'ice', name: 'Ice', hex: '#A8D5E5' },
-  { id: 'sky', name: 'Sky', hex: '#4A90C8' },
-  { id: 'navy', name: 'Navy', hex: '#1B2A4A' },
-  { id: 'cobalt', name: 'Cobalt', hex: '#1E4DFF' },
-  { id: 'indigo', name: 'Indigo', hex: '#2E1F6B' },
-  { id: 'violet', name: 'Violet', hex: '#6B3FA0' },
-  { id: 'lilac', name: 'Lilac', hex: '#C4A8E0' },
-  { id: 'magenta', name: 'Magenta', hex: '#C2185B' },
-  { id: 'rose', name: 'Rose', hex: '#E8A0B0' },
-  { id: 'coral', name: 'Coral', hex: '#FF6B4A' },
-  { id: 'amber', name: 'Amber', hex: '#F0A202' },
-  { id: 'gold', name: 'Gold', hex: '#C9A227' },
-  { id: 'bronze', name: 'Bronze', hex: '#8B6914' },
-  { id: 'copper', name: 'Copper', hex: '#B87333' },
-  { id: 'mint', name: 'Mint', hex: '#98D8C8' },
-  { id: 'chartreuse', name: 'Chartreuse', hex: '#A8E010' },
-  { id: 'blood', name: 'Blood', hex: '#6B0F1A' },
+  { id: 'black', name: 'Black', hex: '#050505' },
+  { id: 'blue', name: 'Blue', hex: '#60B0A8' },
+  { id: 'white', name: 'White', hex: '#F5F5F5' },
 ]
 
 export const EDITION_SIZE = 100
 export const DEFAULT_BASE: BaseColorId = 'white'
-export const DEFAULT_PRINT = PRINT_COLORS[0]
 
 export const TEE_PHOTO = '/print-detail.webp'
 export const HERO_PHOTO = '/night-walk.webp'
@@ -129,7 +97,7 @@ const teeSpecs = [
   { label: 'Cloth', value: '280 GSM combed cotton' },
   { label: 'Fit', value: 'Boxy, dropped shoulder' },
   { label: 'Body', value: 'White or black' },
-  { label: 'Print', value: '32 ink colors, stacked-slice back' },
+  { label: 'Print', value: 'Black, white, or blue ink' },
   { label: 'Mark', value: 'IT logo, lower right' },
   { label: 'Edition', value: `${EDITION_SIZE} pieces + matching NFT` },
   { label: 'Care', value: 'Cold wash, inside out, hang dry' },
@@ -139,13 +107,13 @@ const hoodieSpecs = [
   { label: 'Cloth', value: '460 GSM heavyweight fleece' },
   { label: 'Fit', value: 'Boxy, rib cuff and hem' },
   { label: 'Body', value: 'White or black' },
-  { label: 'Print', value: '32 ink colors, stacked-slice back' },
+  { label: 'Print', value: 'Black, white, or blue ink' },
   { label: 'Mark', value: 'IT logo, lower right' },
   { label: 'Edition', value: `${EDITION_SIZE} pieces + matching NFT` },
   { label: 'Care', value: 'Cold wash, low tumble' },
 ]
 
-/** Drop 001 lineup: Matrix Tee + Matrix Hoodie only. */
+/** Drop 001 lineup: one Matrix Tee + one Matrix Hoodie. */
 export const products: Product[] = [
   {
     id: 'matrix-tee',
@@ -159,18 +127,12 @@ export const products: Product[] = [
     status: `Edition ${EDITION_SIZE}`,
     low: true,
     blurb:
-      'Matrix Tee. Stacked-slice DECENTRALIZED back print — pick the ink from 32 colors, body in white or black. IT mark sits lower right. Edition of 100, each piece ships with a matching NFT.',
+      'Matrix Tee. Stacked-slice DECENTRALIZED back print — body in white or black, print in black, white, or blue. IT mark sits lower right. Edition of 100, each piece ships with a matching NFT.',
     fitNote: 'Boxy fit. Dropped shoulder.',
     specs: teeSpecs,
     sizes: ['S', 'M', 'L', 'XL'],
     chart: 'tee',
-    art: 'photo',
-    image: '/print-detail.webp',
-    images: {
-      white: '/print-detail.webp',
-      black: '/tee-black.webp',
-    },
-    focus: 'center 42%',
+    art: 'tee',
     fill: '#F5F5F5',
     echo: '#050505',
     rib: '#E4E4E4',
@@ -187,18 +149,12 @@ export const products: Product[] = [
     status: `Edition ${EDITION_SIZE}`,
     low: true,
     blurb:
-      'Matrix Hoodie. Same stacked-slice graphic on 460 GSM fleece — hood, rib cuffs, rib hem. Body white or black, 32 print inks, IT mark lower right. Edition of 100 with NFT.',
+      'Matrix Hoodie. Same stacked-slice graphic on 460 GSM fleece. Body white or black, print black, white, or blue. IT mark lower right. Edition of 100 with NFT.',
     fitNote: 'Boxy fit. Heavy fleece.',
     specs: hoodieSpecs,
     sizes: ['S', 'M', 'L', 'XL'],
     chart: 'hoodie',
-    art: 'photo',
-    image: '/hoodie-black.webp',
-    images: {
-      white: '/tee-ash.webp',
-      black: '/hoodie-black.webp',
-    },
-    focus: 'center',
+    art: 'hoodie',
     fill: '#0A0A0A',
     echo: '#F5F5F5',
     rib: '#161616',
@@ -218,7 +174,17 @@ export function getBaseColor(id: BaseColorId) {
 }
 
 export function getPrintColor(id: string) {
-  return PRINT_COLORS.find((color) => color.id === id) ?? DEFAULT_PRINT
+  return PRINT_COLORS.find((color) => color.id === id) ?? PRINT_COLORS[0]
+}
+
+/** White body → no white print; black body → no black print. */
+export function printColorsForBase(baseId: BaseColorId): PrintColor[] {
+  return PRINT_COLORS.filter((color) => color.id !== baseId)
+}
+
+export function defaultPrintForBase(baseId: BaseColorId): PrintColor {
+  const options = printColorsForBase(baseId)
+  return options.find((color) => color.id === (baseId === 'white' ? 'black' : 'white')) ?? options[0]
 }
 
 export function formatPrice(amount: number) {

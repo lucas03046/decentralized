@@ -46,14 +46,14 @@ export function Header({ menuOpen, onMenuToggle, onHome }: Props) {
 
   return (
     <>
-      <header className="border-b border-bone/10 bg-ink text-bone">
+      <header className="border-b border-bone/10 bg-ink/55 text-bone backdrop-blur-md">
         <div className="flex items-center justify-between gap-3 px-4 py-3 md:px-8">
-          <a href="#top" className="shrink-0" aria-label="DECENTRALIZED home" onClick={goHome}>
+          <a href="#top" className="shrink-0 opacity-90" aria-label="DECENTRALIZED home" onClick={goHome}>
             <img
-              src="/logo-slice.webp"
+              src="/logo-hero.webp"
               alt=""
-              width={340}
-              height={120}
+              width={297}
+              height={76}
               className="block h-5 w-auto sm:h-6 md:h-7"
             />
           </a>
@@ -73,13 +73,13 @@ export function Header({ menuOpen, onMenuToggle, onHome }: Props) {
               type="button"
               data-testid="join-waitlist"
               onClick={join}
-              className="shrink-0 bg-signal px-3 py-2 font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-ink transition-colors hover:bg-bone sm:px-4 sm:tracking-[0.16em]"
+              className="shrink-0 bg-[#6B7340]/80 px-3 py-2 font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-ink transition-colors hover:bg-signal sm:px-4 sm:tracking-[0.16em]"
             >
               Join waitlist
             </button>
             <button
               type="button"
-              className="border border-bone/25 px-3 py-2 font-cond text-sm font-semibold uppercase tracking-[0.16em] lg:hidden"
+              className="border border-bone/35 bg-transparent px-3 py-2 font-cond text-sm font-semibold uppercase tracking-[0.16em] text-bone/90 lg:hidden"
               aria-expanded={menuOpen}
               aria-controls="mobile-menu"
               onClick={onMenuToggle}
@@ -93,7 +93,7 @@ export function Header({ menuOpen, onMenuToggle, onHome }: Props) {
         <nav
           id="mobile-menu"
           aria-label="Mobile"
-          className="absolute inset-x-0 top-full z-40 flex h-[calc(100dvh-100%)] flex-col overflow-y-auto border-t border-bone/10 bg-ink px-5 py-6 lg:hidden"
+          className="absolute inset-x-0 top-full z-40 flex h-[calc(100dvh-100%)] flex-col overflow-y-auto border-t border-bone/10 bg-ink/95 px-5 py-6 backdrop-blur-md lg:hidden"
         >
           {LINKS.map((link) => (
             <a

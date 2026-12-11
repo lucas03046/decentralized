@@ -2,13 +2,16 @@ import {
   BASE_COLORS,
   EDITION_SIZE,
   PRINT_COLORS,
+  defaultPrintForBase,
   formatPrice,
+  getBaseColor,
   products,
   type FilterId,
   type Product,
 } from '../data/products'
 import { eyebrow } from '../lib/styles'
 import { useEffect, useState } from 'react'
+import { GarmentMockup } from './GarmentMockup'
 
 const FILTERS: { id: FilterId; label: string }[] = [
   { id: 'all', label: 'All' },
@@ -33,7 +36,7 @@ export function Shop({ category, onCategory, onOpen }: Props) {
         <div className="mt-3 flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <h2 className="font-display text-6xl leading-none tracking-wide md:text-8xl">Drop 001</h2>
           <p className="max-w-sm font-display text-3xl leading-none tracking-wide text-ink/80">
-            Tee + Hoodie. Black or white body. {PRINT_COLORS.length} print inks. Edition{' '}
+            One tee. One hoodie. Black or white body. Black, white, or blue print. Edition{' '}
             {EDITION_SIZE} + NFT.
           </p>
         </div>
@@ -75,19 +78,21 @@ export function Shop({ category, onCategory, onOpen }: Props) {
 }
 
 function ProductCard({ product, onOpen }: { product: Product; onOpen: (id: string) => void }) {
+  const previewBase = product.category === 'hoodies' ? 'black' : 'white'
+  const body = getBaseColor(previewBase)
+  const print = defaultPrintForBase(previewBase)
+
   return (
     <article
       className="group relative flex h-full flex-col border-r border-ink/15 bg-bone sm:[&:nth-child(2n)]:border-r-0"
       data-testid={`card-${product.id}`}
     >
-      <div className="relative aspect-[4/5] overflow-hidden bg-[#cfcbc4]">
-        <img
-          src={product.image}
-          alt=""
-          width={864}
-          height={1152}
-          style={{ objectPosition: product.focus }}
-          className="photo-grade h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.035]"
+      <div className="relative aspect-[4/5] overflow-hidden">
+        <GarmentMockup
+          kind={product.art}
+          body={body.hex}
+          print={print.hex}
+          className="h-full w-full transition-transform duration-700 ease-out group-hover:scale-[1.02]"
         />
         <div className="pointer-events-none absolute inset-x-0 bottom-0 translate-y-full bg-ink py-2.5 text-center font-cond text-xs font-semibold uppercase tracking-[0.2em] text-bone transition-transform duration-300 group-hover:translate-y-0 group-focus-within:translate-y-0">
           Quick view
@@ -105,7 +110,7 @@ function ProductCard({ product, onOpen }: { product: Product; onOpen: (id: strin
           {product.name}
         </h3>
         <p className="font-cond text-sm uppercase tracking-[0.16em] text-ink/60">
-          Black or white · {PRINT_COLORS.length} prints · NFT
+          Black / white · print black / white / blue · NFT
         </p>
         <div className="mt-auto flex items-center justify-between gap-3 pt-3">
           <p className="font-mono text-[11px] tabular-nums text-ink/40">{formatPrice(product.price)}</p>
@@ -118,9 +123,11 @@ function ProductCard({ product, onOpen }: { product: Product; onOpen: (id: strin
                 style={{ backgroundColor: color.hex }}
               />
             ))}
-            <span className="ml-1 font-mono text-[10px] uppercase tracking-[0.12em] text-ink/40">
-              +{PRINT_COLORS.length}
-            </span>
+            <span
+              className="h-4 w-4 border border-ink/30"
+              title="Blue print"
+              style={{ backgroundColor: PRINT_COLORS.find((c) => c.id === 'blue')?.hex }}
+            />
           </div>
         </div>
       </div>
