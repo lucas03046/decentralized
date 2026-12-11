@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { SKYLINE_ALT, SKYLINE_PHOTO } from '../data/products'
+import { HERO_VIDEO, HERO_VIDEO_ALT, HERO_VIDEO_POSTER } from '../data/products'
 import { WaitlistForm } from './WaitlistForm'
 import { LogoMark } from './LogoMark'
 
@@ -14,7 +14,7 @@ const CLIP = {
   bottom: ((VB_H - E_SLICE.y1) / VB_H) * 100,
   left: (E_SLICE.x0 / VB_W) * 100,
 }
-const INTRO_MS = 2200
+const INTRO_MS = 2600
 
 type Props = {
   onProgress: (progress: number) => void
@@ -24,6 +24,7 @@ type Props = {
 
 export function Hero({ onProgress, introNonce = 0 }: Props) {
   const runwayRef = useRef<HTMLElement>(null)
+  const videoRef = useRef<HTMLVideoElement>(null)
   const reduce = useRef(
     typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches,
   ).current
@@ -93,9 +94,13 @@ export function Hero({ onProgress, introNonce = 0 }: Props) {
       introFinished = true
       syncScrollToProgress(1)
       applyProgress(1)
+      const video = videoRef.current
+      if (video) {
+        video.currentTime = 0
+        void video.play().catch(() => undefined)
+      }
     }
 
-    // Restart from the top of the hero runway, then play the logo intro.
     applyProgress(0)
     syncScrollToProgress(0)
     introFrame = requestAnimationFrame(runIntro)
@@ -115,22 +120,31 @@ export function Hero({ onProgress, introNonce = 0 }: Props) {
   const logoH = logoW * (VB_H / VB_W)
   const eWidth = logoW * ((E_SLICE.x1 - E_SLICE.x0) / VB_W)
   const scale0 = (viewport.w * 0.42) / eWidth
-  const scaleMid = Math.min(0.82, (viewport.h * 0.72) / logoH)
-  const scaleEnd = (viewport.w * 0.2) / logoW
-  const zoomT = clamp(progress / 0.42)
-  const settleT = clamp((progress - 0.42) / 0.58)
+  const scaleMid = Math.min(0.88, (viewport.h * 0.78) / logoH)
+  // End scale ≈ hoodie print block width on the center figure
+  const scaleEnd = Math.min(viewport.w, viewport.h) * 0.28 / logoW
+  const zoomT = clamp(progress / 0.4)
+  const settleT = clamp((progress - 0.4) / 0.6)
   const scale =
-    progress < 0.42 ? lerp(scale0, scaleMid, ease(zoomT)) : lerp(scaleMid, scaleEnd, ease(settleT))
-  const frameT = clamp(progress / 0.38)
-  const clipOpen = clamp(progress / 0.22)
+    progress < 0.4 ? lerp(scale0, scaleMid, ease(zoomT)) : lerp(scaleMid, scaleEnd, ease(settleT))
+  const frameT = clamp(progress / 0.36)
+  const clipOpen = clamp(progress / 0.2)
   const clip = `inset(${CLIP.top * (1 - clipOpen)}% ${CLIP.right * (1 - clipOpen)}% ${CLIP.bottom * (1 - clipOpen)}% ${CLIP.left * (1 - clipOpen)}%)`
-  const photoOpacity = progress < 0.46 ? 0 : clamp((progress - 0.46) / 0.34)
-  const logoOpacity = progress < 0.58 ? 1 : 1 - clamp((progress - 0.58) / 0.2)
+
+  // Video fades in as logo settles onto the hoodie backs
+  const mediaOpacity = progress < 0.42 ? 0 : clamp((progress - 0.42) / 0.28)
+  // Logo holds while overlapping the print, then dissolves into the hoodie mark
+  const logoOpacity =
+    progress < 0.62 ? 1 : 1 - clamp((progress - 0.62) / 0.22)
   const recenterX = -(0.5 - ORIGIN_X) * logoW * scale * frameT
   const recenterY = -(0.5 - ORIGIN_Y) * logoH * scale * frameT
-  const shirtDrop = progress < 0.46 ? 0 : viewport.h * 0.16 * settleT
-  const barOpacity = reduce ? 1 : progress < 0.84 ? 0 : clamp((progress - 0.84) / 0.16)
+  // Nudge logo into the hoodie print zone (slightly above vertical center)
+  const printAlignY = progress < 0.4 ? 0 : viewport.h * -0.06 * ease(settleT)
+  const barOpacity = reduce ? 1 : progress < 0.82 ? 0 : clamp((progress - 0.82) / 0.18)
   const cueOpacity = progress < 0.04 ? 1 : 0
+  // Black on white → white on night video
+  const logoTone = Math.round(lerp(5, 245, clamp(mediaOpacity / 0.55)))
+  const logoColor = `rgb(${logoTone},${logoTone},${logoTone})`
 
   return (
     <section
@@ -142,16 +156,37 @@ export function Hero({ onProgress, introNonce = 0 }: Props) {
     >
       <div className="sticky top-0 h-screen overflow-hidden bg-white text-[#050505]">
         <h1 className="sr-only">DECENTRALIZE IT. Drop 001.</h1>
+
         <img
-          src={SKYLINE_PHOTO}
-          alt={SKYLINE_ALT}
-          width={2849}
-          height={1516}
+          src={HERO_VIDEO_POSTER}
+          alt={HERO_VIDEO_ALT}
+          width={1280}
+          height={720}
           decoding="async"
           fetchPriority="high"
-          className="hero-photo absolute inset-0 h-full w-full object-cover object-[25%_48%] max-md:scale-[1.28] md:object-[32%_45%] lg:object-center lg:scale-100"
-          style={{ opacity: photoOpacity }}
+          className="hero-photo absolute inset-0 h-full w-full object-cover object-[50%_42%] max-md:scale-110"
+          style={{ opacity: mediaOpacity }}
         />
+
+        {!reduce && (
+          <video
+            ref={videoRef}
+            className="absolute inset-0 h-full w-full object-cover object-[50%_42%] max-md:scale-110"
+            style={{ opacity: mediaOpacity }}
+            poster={HERO_VIDEO_POSTER}
+            muted
+            playsInline
+            preload="auto"
+            aria-hidden="true"
+            onEnded={(event) => {
+              // Hold the last frame so the logo→hoodie settle stays continuous
+              event.currentTarget.pause()
+            }}
+          >
+            <source src={HERO_VIDEO} type="video/mp4" />
+          </video>
+        )}
+
         <div
           className="absolute will-change-transform"
           style={{
@@ -159,19 +194,23 @@ export function Hero({ onProgress, introNonce = 0 }: Props) {
             left: `calc(50% - ${ORIGIN_X * 100}vw)`,
             top: `calc(50% - ${ORIGIN_Y * logoH}px)`,
             transformOrigin: `${ORIGIN_X * 100}% ${ORIGIN_Y * 100}%`,
-            transform: `translate3d(${recenterX}px, ${recenterY + shirtDrop}px, 0) scale(${scale})`,
+            transform: `translate3d(${recenterX}px, ${recenterY + printAlignY}px, 0) scale(${scale})`,
             opacity: logoOpacity,
             clipPath: clip,
+            color: logoColor,
+            filter: mediaOpacity > 0.45 ? 'drop-shadow(0 0 18px rgba(0,0,0,0.35))' : undefined,
           }}
         >
-          <LogoMark className="block h-auto w-full text-[#050505]" />
+          <LogoMark className="block h-auto w-full" />
         </div>
+
         <p
           className="pointer-events-none absolute inset-x-0 bottom-8 text-center font-mono text-[10px] uppercase tracking-[0.28em] text-[#050505]/55"
           style={{ opacity: cueOpacity }}
         >
           Scroll
         </p>
+
         <div
           className="absolute inset-x-0 bottom-0 z-20 px-4 pb-4 md:px-8 md:pb-6"
           style={{ opacity: barOpacity, pointerEvents: barOpacity > 0.8 ? 'auto' : 'none' }}
