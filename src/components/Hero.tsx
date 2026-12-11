@@ -134,9 +134,11 @@ export function Hero({ onProgress }: Props) {
         <img
           src={SKYLINE_PHOTO}
           alt={SKYLINE_ALT}
-          width={828}
-          height={379}
-          className="absolute inset-0 h-full w-full object-cover object-center"
+          width={2484}
+          height={1137}
+          decoding="async"
+          fetchPriority="high"
+          className="hero-photo absolute inset-0 h-full w-full object-cover object-center"
           style={{ opacity: photoOpacity }}
         />
         <div
