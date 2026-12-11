@@ -10,6 +10,7 @@ export function LogoWord({ className = '', ...props }: Props) {
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
       preserveAspectRatio="xMinYMid meet"
+      overflow="hidden"
       className={className}
       role="img"
       aria-label="DECENTRALIZED"
