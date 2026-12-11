@@ -122,9 +122,10 @@ section[id] {
 
 .hero-photo {
   image-rendering: -webkit-optimize-contrast;
-  filter: contrast(1.08) saturate(1.04) brightness(1.02);
-  transform: translateZ(0);
+  filter: contrast(1.12) saturate(1.06) brightness(1.03);
+  transform: translateZ(0) scale(1.001);
   backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
 }
 
 .coord-grid {
