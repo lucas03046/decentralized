@@ -1,4 +1,4 @@
-import { HERO_ALT, HERO_PHOTO, STREET_PHOTO, TEE_ALT, TEE_PHOTO, products } from '../data/products'
+import { HERO_ALT, HERO_PHOTO, STREET_PHOTO, products } from '../data/products'
 import { eyebrow } from '../lib/styles'
 import { LogoMark } from './LogoMark'
 
@@ -33,31 +33,21 @@ export function Lookbook({ onOpen }: Props) {
           <p className={`${eyebrow} text-mute`}>The signal keeps moving</p>
         </div>
       </div>
-      <div className="grid border-t border-white/10 md:grid-cols-2">
-        <div className="relative min-h-[420px] md:border-r md:border-white/10">
+      <div className="flex border-t border-white/10 bg-ink">
+        <div className="w-[14%] shrink-0 sm:w-[18%] lg:w-[22%]" aria-hidden="true" />
+        <div className="relative aspect-[3/4] w-full min-w-0 max-w-xl flex-1 sm:max-w-2xl lg:max-w-3xl">
           <img
             src={STREET_PHOTO}
             alt="White DECENTRALIZED tee worn from behind, stacked-slice back print in frame."
-            width={828}
+            width={679}
             height={1096}
-            className="photo-grade absolute inset-0 h-full w-full object-cover"
+            className="photo-grade absolute inset-0 h-full w-full object-cover object-center"
           />
           <p className="absolute bottom-4 left-4 bg-ink/80 px-2.5 py-1.5 font-mono text-[10px] uppercase tracking-[0.16em]">
             Frame // the walk
           </p>
         </div>
-        <div className="relative min-h-[420px]">
-          <img
-            src={TEE_PHOTO}
-            alt={TEE_ALT}
-            width={828}
-            height={1100}
-            className="photo-grade absolute inset-0 h-full w-full object-cover object-[center_40%]"
-          />
-          <p className="absolute bottom-4 left-4 bg-ink/80 px-2.5 py-1.5 font-mono text-[10px] uppercase tracking-[0.16em]">
-            The block
-          </p>
-        </div>
+        <div className="hidden min-w-0 flex-1 sm:block" aria-hidden="true" />
       </div>
       <div className="border-t border-white/10 px-5 py-4 md:px-8">
         <p className={`${eyebrow} text-mute`}>The line</p>
