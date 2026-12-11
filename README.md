@@ -1,6 +1,6 @@
 # DECENTRALIZED
 
-Drop 001 waitlist for Echo Box. Visitors can preview the collection and leave an email. There is no cart and no checkout.
+Drop 001 waitlist. A culture brand for the feeling of decentralization — why centralization fails, and what it means to keep power at the edge. Visitors preview the collection and leave an email. There is no cart and no checkout.
 
 ```bash
 npm install
@@ -11,7 +11,7 @@ Production:
 
 ```bash
 npm run build
-npm run preview
+npm start
 ```
 
 ## Waitlist endpoint
@@ -21,7 +21,7 @@ Signups POST JSON to `VITE_WAITLIST_ENDPOINT` when that variable is set. The bod
 ```json
 {
   "email": "fan@example.com",
-  "item": "Echo Box Logo Tee / Crimson",
+  "item": "Matrix Tee / Signal",
   "size": "M",
   "source": "product",
   "submittedAt": "2026-12-12T15:00:00.000Z"

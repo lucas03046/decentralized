@@ -4,17 +4,17 @@ const CHANNELS = [
   {
     href: 'https://x.com',
     label: 'X',
-    note: 'The short ones. Posted when a center fails.',
+    note: 'Short hits when a center fails.',
   },
   {
     href: 'https://instagram.com',
     label: 'Instagram',
-    note: 'Night cuts. Cities. The uniform in frame.',
+    note: 'Night cuts. Cities. The edge in frame.',
   },
   {
     href: 'https://www.youtube.com',
     label: 'YouTube',
-    note: 'Longer dispatches. Same raw tape.',
+    note: 'Longer dispatches. Same raw charge.',
   },
 ]
 
@@ -27,7 +27,8 @@ export function Dispatches() {
           Decentralize it.
         </h2>
         <p className="mt-4 max-w-md text-sm leading-relaxed text-bone/70">
-          Short films on what happens when one switch runs the whole system. The channels are where they drop.
+          Films on what happens when one switch runs the whole system — and why spreading the
+          power feels better than waiting on the middle.
         </p>
         <div className="mt-10 grid gap-px bg-white/15 md:grid-cols-3">
           {CHANNELS.map((channel) => (

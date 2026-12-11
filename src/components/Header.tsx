@@ -3,10 +3,10 @@ import { openWaitlist, scrollToId } from '../lib/scroll'
 import { LogoMark } from './LogoMark'
 
 const LINKS = [
-  { href: '#shop', label: 'Uniform' },
+  { href: '#shop', label: 'Drop' },
   { href: '#lookbook', label: 'Lookbook' },
   { href: '#dispatches', label: 'Dispatches' },
-  { href: '#manifesto', label: 'Manifesto' },
+  { href: '#manifesto', label: 'Why' },
   { href: '#waitlist', label: 'Waitlist' },
 ]
 

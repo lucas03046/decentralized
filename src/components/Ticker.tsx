@@ -1,10 +1,11 @@
 const ITEMS = [
   'Decentralize it',
+  'Centralization fails',
   'Single point of failure',
-  'Drop 001 // the uniform',
-  'Dispatches // X / Instagram / YouTube',
+  'Drop 001 // the signal',
+  'No switch for everyone',
   'Singapore // Lisbon // Berlin',
-  'No headquarters',
+  'Power at the edge',
   'SHA-256 // 175D16F5',
 ]
 

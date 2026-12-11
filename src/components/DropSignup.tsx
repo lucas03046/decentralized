@@ -6,14 +6,14 @@ export function DropSignup() {
     <section id="waitlist" className="border-t border-white/10 bg-ink text-bone">
       <div className="grid gap-8 px-5 py-16 md:px-8 md:py-20 lg:grid-cols-12 lg:items-end">
         <div className="lg:col-span-5">
-          <p className={eyebrow}>The signal</p>
+          <p className={eyebrow}>Get in</p>
           <h2 className="mt-3 font-display text-6xl leading-[0.84] tracking-wide md:text-8xl">
             Decentralize it.
           </h2>
         </div>
         <div className="lg:col-span-6 lg:col-start-7">
           <p className="mb-6 max-w-md text-base leading-relaxed md:text-lg">
-            One note when Drop 001 cuts. Not a store list. The door into the work.
+            One note when Drop 001 cuts. No center mailing list. Early access at the edge.
           </p>
           <WaitlistForm
             source="bottom"

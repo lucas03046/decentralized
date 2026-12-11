@@ -7,7 +7,7 @@ type Props = {
 }
 
 const SHOP_LINKS: { id: FilterId; label: string }[] = [
-  { id: 'all', label: 'The uniform' },
+  { id: 'all', label: 'The drop' },
   { id: 'tees', label: 'Tees' },
   { id: 'hoodies', label: 'Hoodie' },
 ]
@@ -26,11 +26,11 @@ export function Footer({ onBrowse }: Props) {
         <div>
           <LogoMark className="block h-16 w-auto text-bone" />
           <p className="mt-5 max-w-xs text-sm leading-relaxed text-bone/70">
-            A movement with a uniform. No headquarters. The films drop on the channels.
+            Built for the feeling of decentralization. Centralization fails — we move at the edge.
           </p>
         </div>
         <div>
-          <h2 className={eyebrow}>Uniform</h2>
+          <h2 className={eyebrow}>Drop</h2>
           <ul className="mt-4 space-y-2">
             {SHOP_LINKS.map((link) => (
               <li key={link.id}>
@@ -71,7 +71,7 @@ export function Footer({ onBrowse }: Props) {
       </div>
       <div className="flex flex-col gap-4 border-t border-bone/15 px-5 py-5 md:flex-row md:items-center md:justify-between md:px-8">
         <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-bone/50">
-          © {year} DECENTRALIZED. Small batch, final pieces.
+          © {year} DECENTRALIZED. Power at the edge.
         </p>
         <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-bone/50">
           X · Instagram · YouTube

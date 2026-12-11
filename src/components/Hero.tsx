@@ -167,7 +167,7 @@ export function Hero({ onProgress }: Props) {
         >
           <div className="flex flex-col gap-3 bg-[#050505]/88 px-4 py-3 text-bone backdrop-blur-sm md:flex-row md:items-center md:justify-between">
             <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-bone/70">
-              Drop 001 // step into the signal
+              Drop 001 // leave the center
             </p>
             <WaitlistForm
               source="hero"

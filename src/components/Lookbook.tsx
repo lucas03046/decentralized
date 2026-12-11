@@ -27,7 +27,7 @@ export function Lookbook({ onOpen }: Props) {
           <div>
             <LogoMark className="block h-auto w-full max-w-sm text-bone" />
             <p className="mt-6 max-w-xs font-display text-4xl leading-[0.9] tracking-wide">
-              The city doesn’t have a headquarters.
+              The city doesn’t need a center.
             </p>
           </div>
           <p className={`${eyebrow} text-mute`}>Singapore was last night</p>

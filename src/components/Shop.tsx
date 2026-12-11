@@ -27,11 +27,11 @@ export function Shop({ category, onCategory, onOpen }: Props) {
   return (
     <section id="shop" className="bg-bone text-ink">
       <div className="px-5 pb-2 pt-12 md:px-8 md:pt-16">
-        <p className={`${eyebrow} text-ink/50`}>The uniform</p>
+        <p className={`${eyebrow} text-ink/50`}>The drop</p>
         <div className="mt-3 flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <h2 className="font-display text-6xl leading-none tracking-wide md:text-8xl">Drop 001</h2>
           <p className="max-w-xs font-display text-3xl leading-none tracking-wide text-ink/80">
-            Worn where the center doesn’t hold.
+            Built for when the center doesn’t hold.
           </p>
         </div>
       </div>

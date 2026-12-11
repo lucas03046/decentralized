@@ -50,7 +50,7 @@ export default function App() {
         href="#shop"
         className="absolute left-3 top-3 z-[90] -translate-y-24 bg-signal px-3 py-2 font-mono text-[11px] font-medium uppercase tracking-[0.16em] text-ink focus:translate-y-0"
       >
-        Skip to the uniform
+        Skip to the drop
       </a>
       <div
         className="fixed inset-x-0 top-0 z-50"
