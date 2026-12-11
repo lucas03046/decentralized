@@ -1,5 +1,7 @@
 import {
-  familyOf,
+  BASE_COLORS,
+  EDITION_SIZE,
+  PRINT_COLORS,
   formatPrice,
   products,
   type FilterId,
@@ -30,8 +32,9 @@ export function Shop({ category, onCategory, onOpen }: Props) {
         <p className={`${eyebrow} text-ink/50`}>The drop</p>
         <div className="mt-3 flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <h2 className="font-display text-6xl leading-none tracking-wide md:text-8xl">Drop 001</h2>
-          <p className="max-w-xs font-display text-3xl leading-none tracking-wide text-ink/80">
-            Matrix Tee. Matrix Hoodie. Colorways next.
+          <p className="max-w-sm font-display text-3xl leading-none tracking-wide text-ink/80">
+            Tee + Hoodie. Black or white body. {PRINT_COLORS.length} print inks. Edition{' '}
+            {EDITION_SIZE} + NFT.
           </p>
         </div>
       </div>
@@ -72,7 +75,6 @@ export function Shop({ category, onCategory, onOpen }: Props) {
 }
 
 function ProductCard({ product, onOpen }: { product: Product; onOpen: (id: string) => void }) {
-  const family = familyOf(product)
   return (
     <article
       className="group relative flex h-full flex-col border-r border-ink/15 bg-bone sm:[&:nth-child(2n)]:border-r-0"
@@ -94,47 +96,38 @@ function ProductCard({ product, onOpen }: { product: Product; onOpen: (id: strin
       <div className="flex flex-1 flex-col gap-2 p-3 md:p-4">
         <div className="flex items-start justify-between gap-2 font-mono text-[10px] uppercase tracking-[0.12em] text-ink/55">
           <CipherText value={product.sku} />
-          <span className={`inline-flex items-center gap-1.5 text-right ${product.signal ? 'text-ink' : ''}`}>
-            {product.signal && <span className="h-1.5 w-1.5 bg-signal" />}
+          <span className="inline-flex items-center gap-1.5 text-right text-crimson">
+            <span className="h-1.5 w-1.5 bg-signal" />
             {product.status}
           </span>
         </div>
         <h3 className="font-display text-[1.65rem] leading-[0.86] tracking-wide md:text-[1.85rem]">
           {product.name}
         </h3>
-        <p className="font-cond text-sm uppercase tracking-[0.16em] text-ink/60">{product.color}</p>
-        <div className="mt-auto flex items-center justify-between pt-3">
+        <p className="font-cond text-sm uppercase tracking-[0.16em] text-ink/60">
+          Black or white · {PRINT_COLORS.length} prints · NFT
+        </p>
+        <div className="mt-auto flex items-center justify-between gap-3 pt-3">
           <p className="font-mono text-[11px] tabular-nums text-ink/40">{formatPrice(product.price)}</p>
-          {!product.colorwaysPending && family.length > 1 ? (
-            <div className="relative z-20 flex items-center gap-1.5">
-              {family.map((item) => (
-                <button
-                  key={item.id}
-                  type="button"
-                  title={item.color}
-                  aria-label={`View ${item.name} in ${item.color}`}
-                  aria-pressed={item.id === product.id}
-                  onClick={() => onOpen(item.id)}
-                  className={`h-4 w-4 border ${
-                    item.id === product.id
-                      ? 'border-ink ring-1 ring-ink ring-offset-2 ring-offset-bone'
-                      : 'border-ink/30'
-                  }`}
-                  style={{ backgroundColor: item.swatch }}
-                />
-              ))}
-            </div>
-          ) : (
-            <p className="relative z-20 font-mono text-[10px] uppercase tracking-[0.12em] text-ink/40">
-              TBA
-            </p>
-          )}
+          <div className="relative z-20 flex items-center gap-1.5">
+            {BASE_COLORS.map((color) => (
+              <span
+                key={color.id}
+                title={color.name}
+                className="h-4 w-4 border border-ink/30"
+                style={{ backgroundColor: color.hex }}
+              />
+            ))}
+            <span className="ml-1 font-mono text-[10px] uppercase tracking-[0.12em] text-ink/40">
+              +{PRINT_COLORS.length}
+            </span>
+          </div>
         </div>
       </div>
       <button
         type="button"
         className="absolute inset-0 z-10"
-        aria-label={`Quick view ${product.name}, ${product.color}, ${formatPrice(product.price)}`}
+        aria-label={`Quick view ${product.name}, ${formatPrice(product.price)}`}
         onClick={() => onOpen(product.id)}
       />
     </article>

@@ -1,12 +1,12 @@
 const ITEMS = [
   'Decentralize it',
-  'Centralization fails',
-  'Single point of failure',
+  'Edition 100 // + NFT',
+  'Tee or hoodie // black or white',
+  '32 print inks',
+  'IT mark // lower right',
   'Drop 001 // the signal',
-  'No switch for everyone',
   'No single point',
   'Spread the nodes',
-  'SHA-256 // 175D16F5',
 ]
 
 export function Ticker() {

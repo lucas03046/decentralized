@@ -1,5 +1,19 @@
 import { useEffect, useRef, useState } from 'react'
-import { charts, familyOf, formatPrice, getProduct } from '../data/products'
+import {
+  BASE_COLORS,
+  DEFAULT_BASE,
+  DEFAULT_PRINT,
+  EDITION_SIZE,
+  PRINT_COLORS,
+  charts,
+  formatConfiguration,
+  formatPrice,
+  getBaseColor,
+  getPrintColor,
+  getProduct,
+  products,
+  type BaseColorId,
+} from '../data/products'
 import { eyebrow } from '../lib/styles'
 import { WaitlistForm } from './WaitlistForm'
 
@@ -14,11 +28,15 @@ export function ProductModal({ productId, onClose, onSwitch }: Props) {
   const closeRef = useRef<HTMLButtonElement>(null)
   const panelRef = useRef<HTMLDivElement>(null)
   const [size, setSize] = useState<string | null>(null)
+  const [baseId, setBaseId] = useState<BaseColorId>(DEFAULT_BASE)
+  const [printId, setPrintId] = useState(DEFAULT_PRINT.id)
   const [guideOpen, setGuideOpen] = useState(false)
 
   useEffect(() => {
     if (!product) return
     setSize(product.sizes.length === 1 ? product.sizes[0] : null)
+    setBaseId(product.category === 'hoodies' ? 'black' : 'white')
+    setPrintId(DEFAULT_PRINT.id)
     setGuideOpen(false)
     panelRef.current?.scrollTo({ top: 0 })
     closeRef.current?.focus()
@@ -26,8 +44,11 @@ export function ProductModal({ productId, onClose, onSwitch }: Props) {
 
   if (!product) return null
 
-  const family = familyOf(product)
   const chart = product.chart ? charts[product.chart] : null
+  const base = getBaseColor(baseId)
+  const print = getPrintColor(printId)
+  const image = product.images[baseId] ?? product.image
+  const configLabel = formatConfiguration(product.name, base, print)
 
   return (
     <div className="fixed inset-0 z-[70] flex items-end justify-center md:items-center md:p-6">
@@ -45,14 +66,23 @@ export function ProductModal({ productId, onClose, onSwitch }: Props) {
         data-testid="product-modal"
         className="relative grid max-h-[100dvh] w-full overflow-y-auto bg-bone text-ink md:max-h-[92dvh] md:max-w-5xl md:grid-cols-2"
       >
-        <div className="relative min-h-[320px] bg-[#cfcbc4] md:min-h-[640px]">
+        <div
+          className="relative min-h-[320px] md:min-h-[640px]"
+          style={{ backgroundColor: baseId === 'white' ? '#cfcbc4' : '#1a1a1a' }}
+        >
           <img
-            src={product.image}
-            alt={`${product.name}, ${product.color}`}
+            src={image}
+            alt={`${product.name}, ${base.name} body, ${print.name} print`}
             width={864}
             height={1152}
             style={{ objectPosition: product.focus }}
             className="h-full min-h-[320px] w-full object-cover md:absolute md:inset-0 md:min-h-0"
+          />
+          <div
+            className="pointer-events-none absolute bottom-5 right-5 h-7 w-7 border border-current/30"
+            style={{ backgroundColor: print.hex, color: base.hex }}
+            title={`Print // ${print.name}`}
+            aria-hidden
           />
         </div>
         <div className="relative px-5 py-6 md:px-8 md:py-8">
@@ -65,51 +95,101 @@ export function ProductModal({ productId, onClose, onSwitch }: Props) {
             Close
           </button>
           <p className={`${eyebrow} text-ink/50`}>
-            {product.signal && <span className="mr-2 inline-block h-1.5 w-1.5 bg-signal align-middle" />}
-            {product.sku}
+            <span className="mr-2 inline-block h-1.5 w-1.5 bg-signal align-middle" />
+            {product.sku} // Edition {EDITION_SIZE}
           </p>
           <h2 id="product-title" className="mt-3 font-display text-5xl leading-[0.85] tracking-wide">
             {product.name}
           </h2>
           <div className="mt-4 flex items-center justify-between gap-4">
             <p className="font-mono text-lg tabular-nums">{formatPrice(product.price)}</p>
-            <p className={`${eyebrow} ${product.low ? 'text-crimson' : 'text-ink/55'}`}>
-              {product.status}
-            </p>
+            <p className={`${eyebrow} text-crimson`}>{product.status}</p>
           </div>
           <p className="mt-5 text-[15px] leading-relaxed text-ink/80">{product.blurb}</p>
+          <p className="mt-3 font-mono text-[10px] uppercase tracking-[0.14em] text-ink/50">
+            IT logo lower right · NFT with every piece
+          </p>
 
           <div className="mt-6">
-            <p className={`${eyebrow} text-ink/45`}>Color</p>
-            {product.colorwaysPending ? (
-              <p className="mt-2 max-w-sm text-sm leading-relaxed text-ink/70">
-                Colorways for the Matrix Tee and Matrix Hoodie land next. Join the waitlist — you’ll
-                get them first.
+            <p className={`${eyebrow} text-ink/45`}>Body</p>
+            <div className="mt-2 flex flex-wrap gap-2" role="group" aria-label="Garment color">
+              {BASE_COLORS.map((option) => {
+                const active = option.id === baseId
+                return (
+                  <button
+                    key={option.id}
+                    type="button"
+                    aria-pressed={active}
+                    onClick={() => setBaseId(option.id)}
+                    className={`inline-flex items-center gap-2 border px-3 py-2 font-cond text-sm font-semibold uppercase tracking-[0.14em] ${
+                      active ? 'border-ink bg-ink text-bone' : 'border-ink/20 hover:border-ink'
+                    }`}
+                  >
+                    <span
+                      className="h-3 w-3 border border-current"
+                      style={{ backgroundColor: option.hex }}
+                    />
+                    {option.name}
+                  </button>
+                )
+              })}
+            </div>
+          </div>
+
+          <div className="mt-6">
+            <div className="flex items-center justify-between gap-3">
+              <p className={`${eyebrow} text-ink/45`}>Back print</p>
+              <p className="font-mono text-[10px] uppercase tracking-[0.12em] text-ink/45">
+                {print.name} · {PRINT_COLORS.length} inks
               </p>
-            ) : (
-              <div className="mt-2 flex flex-wrap gap-2">
-                {family.map((item) => {
-                  const active = item.id === product.id
-                  return (
-                    <button
-                      key={item.id}
-                      type="button"
-                      aria-pressed={active}
-                      onClick={() => onSwitch(item.id)}
-                      className={`inline-flex items-center gap-2 border px-3 py-2 font-cond text-sm font-semibold uppercase tracking-[0.14em] ${
-                        active ? 'border-ink bg-ink text-bone' : 'border-ink/20 hover:border-ink'
-                      }`}
-                    >
-                      <span
-                        className="h-3 w-3 border border-current"
-                        style={{ backgroundColor: item.swatch }}
-                      />
-                      {item.color}
-                    </button>
-                  )
-                })}
-              </div>
-            )}
+            </div>
+            <div
+              className="mt-3 grid grid-cols-8 gap-1.5 sm:grid-cols-8"
+              role="group"
+              aria-label="Print color"
+            >
+              {PRINT_COLORS.map((option) => {
+                const active = option.id === printId
+                return (
+                  <button
+                    key={option.id}
+                    type="button"
+                    title={option.name}
+                    aria-label={option.name}
+                    aria-pressed={active}
+                    onClick={() => setPrintId(option.id)}
+                    className={`aspect-square border ${
+                      active
+                        ? 'border-ink ring-2 ring-ink ring-offset-2 ring-offset-bone'
+                        : 'border-ink/20 hover:border-ink'
+                    }`}
+                    style={{ backgroundColor: option.hex }}
+                  />
+                )
+              })}
+            </div>
+          </div>
+
+          <div className="mt-6">
+            <p className={`${eyebrow} text-ink/45`}>Style</p>
+            <div className="mt-2 flex flex-wrap gap-2" role="group" aria-label="Choose a style">
+              {products.map((item) => {
+                const active = item.id === product.id
+                return (
+                  <button
+                    key={item.id}
+                    type="button"
+                    aria-pressed={active}
+                    onClick={() => onSwitch(item.id)}
+                    className={`border px-3 py-2 font-cond text-sm font-semibold uppercase tracking-[0.14em] ${
+                      active ? 'border-ink bg-ink text-bone' : 'border-ink/20 hover:border-ink'
+                    }`}
+                  >
+                    {item.name}
+                  </button>
+                )
+              })}
+            </div>
           </div>
 
           <div className="mt-6">
@@ -151,7 +231,7 @@ export function ProductModal({ productId, onClose, onSwitch }: Props) {
             </div>
             {product.chart && <p className="mt-2 text-sm text-ink/60">{product.fitNote}</p>}
             <p className="mt-2 font-mono text-[10px] uppercase tracking-[0.14em] text-ink/45">
-              Optional — a selected size is saved with your email
+              Optional — size, body, and print ink save with your email
             </p>
             {chart && guideOpen && (
               <div className="mt-4 border border-ink/15 p-3">
@@ -195,13 +275,13 @@ export function ProductModal({ productId, onClose, onSwitch }: Props) {
           </dl>
 
           <WaitlistForm
-            key={product.id}
+            key={`${product.id}-${baseId}-${printId}`}
             source="product"
             appearance="product"
             inputId="piece-email"
             submitLabel="Notify me for this piece"
             testId="product-waitlist"
-            item={`${product.name} / ${product.color}`}
+            item={configLabel}
             size={size ?? undefined}
           />
         </div>

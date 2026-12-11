@@ -13,7 +13,8 @@ export function DropSignup() {
         </div>
         <div className="lg:col-span-6 lg:col-start-7">
           <p className="mb-6 max-w-md text-base leading-relaxed md:text-lg">
-            One note when Drop 001 cuts. No center mailing list. Early access at the edge.
+            Drop 001 is 100 pieces — Matrix Tee and Matrix Hoodie, black or white, 32 print inks,
+            IT mark, NFT with every unit. One note when it cuts.
           </p>
           <WaitlistForm
             source="bottom"

@@ -1,4 +1,4 @@
-import { HERO_ALT, HERO_PHOTO, STREET_PHOTO, products } from '../data/products'
+import { EDITION_SIZE, HERO_ALT, HERO_PHOTO, STREET_PHOTO, products } from '../data/products'
 import { eyebrow } from '../lib/styles'
 import { LogoMark } from './LogoMark'
 
@@ -67,7 +67,7 @@ export function Lookbook({ onOpen }: Props) {
               {product.name}
             </span>
             <span className="mt-2 block font-mono text-[11px] uppercase tracking-[0.12em]">
-              {String(index + 1).padStart(2, '0')} // {product.color}
+              {String(index + 1).padStart(2, '0')} // Edition {EDITION_SIZE} + NFT
             </span>
           </button>
         ))}
