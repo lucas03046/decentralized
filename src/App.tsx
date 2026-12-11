@@ -1,7 +1,6 @@
 import { useCallback, useEffect, useState } from 'react'
 import type { FilterId } from './data/products'
 import { scrollToId } from './lib/scroll'
-import { Ticker } from './components/Ticker'
 import { Header } from './components/Header'
 import { Hero } from './components/Hero'
 import { Shop } from './components/Shop'
@@ -63,7 +62,6 @@ export default function App() {
         className="fixed inset-x-0 top-0 z-50"
         style={{ opacity: menuOpen ? 1 : chrome, pointerEvents: menuOpen || chrome > 0.9 ? 'auto' : 'none' }}
       >
-        <Ticker />
         <Header
           menuOpen={menuOpen}
           onMenuToggle={() => setMenuOpen((open) => !open)}

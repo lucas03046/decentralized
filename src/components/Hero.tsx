@@ -2,7 +2,6 @@ import { useEffect, useRef, useState } from 'react'
 import { SKYLINE_ALT, SKYLINE_PHOTO } from '../data/products'
 import { WaitlistForm } from './WaitlistForm'
 import { LogoMark } from './LogoMark'
-import { LogoSlice } from './LogoSlice'
 
 const VB_W = 4233
 const VB_H = 3786
@@ -132,9 +131,8 @@ export function Hero({ onProgress, introNonce = 0 }: Props) {
   const shirtDrop = progress < 0.46 ? 0 : viewport.h * 0.16 * settleT
   const barOpacity = reduce ? 1 : progress < 0.84 ? 0 : clamp((progress - 0.84) / 0.16)
   const cueOpacity = progress < 0.04 ? 1 : 0
-  // Corner mark: black on the white intro, white once the photo lands.
+  // Attached sliced wordmark fades in on the photo, sits under the chrome.
   const cornerOpacity = reduce ? 1 : progress < 0.5 ? 0 : clamp((progress - 0.5) / 0.22)
-  const cornerColor = progress < 0.62 ? '#050505' : '#F4F1EA'
 
   return (
     <section
@@ -159,12 +157,18 @@ export function Hero({ onProgress, introNonce = 0 }: Props) {
         <div
           className="pointer-events-none absolute left-4 z-30 sm:left-6 md:left-8"
           style={{
-            top: barOpacity > 0.35 ? '5.75rem' : '1.1rem',
+            top: barOpacity > 0.35 ? '4.25rem' : '1.1rem',
             opacity: cornerOpacity,
-            color: cornerColor,
           }}
         >
-          <LogoSlice className="block h-8 w-auto sm:h-9 md:h-10 lg:h-11" />
+          <img
+            src="/logo-slice.webp"
+            alt=""
+            width={340}
+            height={120}
+            className="block h-10 w-auto sm:h-11 md:h-13 lg:h-14"
+            draggable={false}
+          />
         </div>
         <div
           className="absolute will-change-transform"

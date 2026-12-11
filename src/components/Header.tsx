@@ -1,6 +1,5 @@
 import type { MouseEvent } from 'react'
 import { openWaitlist, scrollToId } from '../lib/scroll'
-import { LogoWord } from './LogoWord'
 
 const LINKS = [
   { href: '#shop', label: 'Drop' },
@@ -50,7 +49,13 @@ export function Header({ menuOpen, onMenuToggle, onHome }: Props) {
       <header className="border-b border-bone/10 bg-ink text-bone">
         <div className="flex items-center justify-between gap-3 px-4 py-3 md:px-8">
           <a href="#top" className="shrink-0" aria-label="DECENTRALIZED home" onClick={goHome}>
-            <LogoWord className="block h-4 w-auto shrink-0 text-bone sm:h-5 md:h-6" />
+            <img
+              src="/logo-slice.webp"
+              alt=""
+              width={340}
+              height={120}
+              className="block h-5 w-auto sm:h-6 md:h-7"
+            />
           </a>
           <nav className="hidden items-center gap-7 lg:flex" aria-label="Primary">
             {LINKS.map((link) => (
