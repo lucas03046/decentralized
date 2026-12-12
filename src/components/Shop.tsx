@@ -21,7 +21,7 @@ export function Shop({ onOpen }: Props) {
       <div className="px-5 pb-8 pt-12 md:px-8 md:pt-16">
         <p className={`${eyebrow} text-bone/50`}>Drop 001</p>
         <h2 className="mt-3 font-display text-5xl leading-none tracking-wide md:text-7xl">
-          100 limited. Plus NFT.
+          100 units · claimable NFT
         </h2>
       </div>
       <div
