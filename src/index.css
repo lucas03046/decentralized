@@ -40,25 +40,7 @@ body {
 }
 
 section[id] {
-  scroll-margin-top: 6.5rem;
-}
-
-@keyframes ticker {
-  from {
-    transform: translateX(0);
-  }
-  to {
-    transform: translateX(-50%);
-  }
-}
-
-.ticker-track {
-  animation: ticker 42s linear infinite;
-}
-
-.ticker:hover .ticker-track,
-.ticker:focus-within .ticker-track {
-  animation-play-state: paused;
+  scroll-margin-top: 4.5rem;
 }
 
 .matrix-mark {
@@ -120,6 +102,13 @@ section[id] {
   filter: contrast(1.06) saturate(0.92);
 }
 
+.hero-photo {
+  image-rendering: -webkit-optimize-contrast;
+  filter: contrast(1.12) saturate(1.06) brightness(1.03);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
 .coord-grid {
   background-image:
     linear-gradient(to right, rgba(245, 245, 245, 0.08) 1px, transparent 1px),
@@ -130,9 +119,5 @@ section[id] {
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
-  }
-
-  .ticker-track {
-    animation: none;
   }
 }

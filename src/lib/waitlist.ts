@@ -74,14 +74,8 @@ export async function submitWaitlist(input: {
   if (input.item) payload.item = input.item
   if (input.size) payload.size = input.size
 
-  const endpoint = import.meta.env.VITE_WAITLIST_ENDPOINT?.trim()
-  if (!endpoint) {
-    persist(payload)
-    return { ok: true, mode: 'local' }
-  }
-
   try {
-    const response = await fetch(endpoint, {
+    const response = await fetch('/api/waitlist', {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
@@ -90,7 +84,22 @@ export async function submitWaitlist(input: {
       body: JSON.stringify(payload),
     })
     if (!response.ok) {
-      return { ok: false, error: 'The list didn’t take that. Try again in a moment.' }
+      const raw = await response.text().catch(() => '')
+      let parsed: { error?: string | { message?: string; code?: string } } | null = null
+      try {
+        parsed = raw ? (JSON.parse(raw) as { error?: string | { message?: string; code?: string } }) : null
+      } catch {
+        parsed = null
+      }
+      const fromJson = readErrorMessage(parsed?.error)
+      if (fromJson) return { ok: false, error: fromJson }
+      if (/function_invocation_failed|server error has occurred/i.test(raw)) {
+        return { ok: false, error: 'Signup service is restarting. Try again in a minute.' }
+      }
+      return {
+        ok: false,
+        error: 'The list didn’t take that. Try again in a moment.',
+      }
     }
     persist(payload)
     return { ok: true, mode: 'remote' }
@@ -151,4 +160,13 @@ function isPayload(value: unknown): value is WaitlistPayload {
     typeof entry.source === 'string' &&
     typeof entry.submittedAt === 'string'
   )
+}
+
+function readErrorMessage(error: unknown) {
+  if (typeof error === 'string' && error.trim()) return error
+  if (error && typeof error === 'object') {
+    const message = (error as { message?: unknown }).message
+    if (typeof message === 'string' && message.trim()) return message
+  }
+  return ''
 }

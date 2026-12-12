@@ -1,6 +1,6 @@
 # DECENTRALIZED
 
-Drop 001 waitlist for Echo Box. Visitors can preview the collection and leave an email. There is no cart and no checkout.
+Drop 001 waitlist — Tee and Hoodie, edition of 100 + NFT.
 
 ```bash
 npm install
@@ -11,33 +11,36 @@ Production:
 
 ```bash
 npm run build
-npm run preview
+npm start
 ```
 
-## Waitlist endpoint
+## Waitlist
 
-Signups POST JSON to `VITE_WAITLIST_ENDPOINT` when that variable is set. The body is:
+Signups `POST /api/waitlist` with JSON:
 
 ```json
 {
   "email": "fan@example.com",
-  "item": "Echo Box Logo Tee / Crimson",
-  "size": "M",
+  "item": "Tee / White body / Black print",
   "source": "product",
   "submittedAt": "2026-12-12T15:00:00.000Z"
 }
 ```
 
-`item` and `size` are included only when someone asks to be notified about a specific piece and has a size selected. `source` is `hero`, `bottom`, or `product`.
+Entries are stored in Postgres (PGlite locally). When both `TELEGRAM_BOT_TOKEN` and `TELEGRAM_CHAT_ID` are set, each signup also messages that chat. Otherwise Telegram is skipped.
 
-The URL can be a Formspree form (`https://formspree.io/f/your-id`), a Google Apps Script web app that accepts JSON and returns CORS headers, or any webhook with the same contract.
+**Telegram setup**
+1. Create a bot with BotFather and set `TELEGRAM_BOT_TOKEN`.
+2. Open your bot, send `/start` once.
+3. Call `getUpdates` on the Bot API, copy `message.chat.id`.
+4. Set that number as `TELEGRAM_CHAT_ID`. Both secrets are required — there is no default recipient.
 
-Create `.env.local` in the project root (it stays uncommitted):
+## Vercel + custom domain
 
-```bash
-VITE_WAITLIST_ENDPOINT=https://formspree.io/f/your-id
-```
-
-Restart `npm run dev` after changing it. Vite only exposes variables that start with `VITE_`.
-
-If `VITE_WAITLIST_ENDPOINT` is unset, the page still validates the email, confirms on screen, and stores the signup in this browser under `dz-waitlist-v1`. A failed request shows an error and does not claim the person joined.
+1. Import the GitHub repo in [Vercel](https://vercel.com/new) (or `npx vercel`).
+2. Set environment variables:
+   - `DATABASE_URL` — Postgres connection string (Neon / Supabase / Vercel Postgres)
+   - `DATABASE_URL_UNPOOLED` — optional direct URL for migrations
+   - `TELEGRAM_BOT_TOKEN` and `TELEGRAM_CHAT_ID` — for signup alerts
+3. Deploy. The Vite app is served from `dist`; `POST /api/waitlist` runs as a serverless function.
+4. In the Vercel project → **Settings → Domains**, add your domain and point DNS as shown (usually an `A`/`CNAME` record).

@@ -1,7 +1,21 @@
-export type Category = 'tees' | 'hoodies' | 'accessories'
+export type Category = 'tees' | 'hoodies'
 export type FilterId = 'all' | Category
-export type ArtKind = 'photo' | 'tee' | 'hoodie' | 'deck' | 'cap' | 'tote'
+export type ArtKind = 'tee' | 'hoodie'
 export type ChartKind = 'tee' | 'hoodie'
+export type BaseColorId = 'white' | 'black'
+export type PrintColorId = 'black' | 'white' | 'blue'
+
+export type PrintColor = {
+  id: PrintColorId
+  name: string
+  hex: string
+}
+
+export type BaseColor = {
+  id: BaseColorId
+  name: string
+  hex: string
+}
 
 export type Product = {
   id: string
@@ -20,24 +34,38 @@ export type Product = {
   sizes: string[]
   chart: ChartKind | null
   art: ArtKind
-  image: string
-  focus: string
   signal?: boolean
   fill: string
   echo: string
   rib: string
 }
 
+/** Garment body: black or white only. */
+export const BASE_COLORS: BaseColor[] = [
+  { id: 'white', name: 'White', hex: '#F5F5F5' },
+  { id: 'black', name: 'Black', hex: '#0A0A0A' },
+]
+
+/** Back-print inks: black, white, and the attached teal/blue. */
+export const PRINT_COLORS: PrintColor[] = [
+  { id: 'black', name: 'Black', hex: '#050505' },
+  { id: 'blue', name: 'Blue', hex: '#60B0A8' },
+  { id: 'white', name: 'White', hex: '#F5F5F5' },
+]
+
+export const EDITION_SIZE = 100
+export const DEFAULT_BASE: BaseColorId = 'white'
+
 export const TEE_PHOTO = '/print-detail.webp'
-export const HERO_PHOTO = '/lisbon-tram.webp'
-export const STREET_PHOTO = '/lisbon-shop.webp'
-export const SKYLINE_PHOTO = '/singapore-night.webp'
+export const HERO_PHOTO = '/night-walk.webp'
+export const STREET_PHOTO = '/night-frame.webp'
+export const SKYLINE_PHOTO = '/night-skyline.webp'
 export const TEE_ALT =
-  'Back of a white T-shirt with the black DECENTRALIZED stacked-slice graphic, worn on a Lisbon street.'
+  'Back of a white T-shirt with the black DECENTRALIZED stacked-slice graphic.'
 export const HERO_ALT =
-  'Person from behind in a white DECENTRALIZED tee, walking a cobblestone Lisbon street with tram tracks.'
+  'Person from behind in a white DECENTRALIZED tee, walking at night.'
 export const SKYLINE_ALT =
-  'Person in a white DECENTRALIZED tee facing the Singapore skyline at night.'
+  'Back of a white DECENTRALIZED tee facing the night skyline.'
 
 export const charts: Record<
   ChartKind,
@@ -68,137 +96,63 @@ export const charts: Record<
 const teeSpecs = [
   { label: 'Cloth', value: '280 GSM combed cotton' },
   { label: 'Fit', value: 'Boxy, dropped shoulder' },
-  { label: 'Graphic', value: 'Stacked slice, plastisol' },
-  { label: 'Run', value: 'Small batch, no restock' },
+  { label: 'Body', value: 'White or black' },
+  { label: 'Print', value: 'Black, white, or blue ink' },
+  { label: 'Mark', value: 'IT logo, lower right' },
+  { label: 'Edition', value: `${EDITION_SIZE} pieces + matching NFT` },
   { label: 'Care', value: 'Cold wash, inside out, hang dry' },
 ]
 
 const hoodieSpecs = [
   { label: 'Cloth', value: '460 GSM heavyweight fleece' },
   { label: 'Fit', value: 'Boxy, rib cuff and hem' },
-  { label: 'Graphic', value: 'Stacked slice, back print' },
-  { label: 'Run', value: 'Small batch, no restock' },
+  { label: 'Body', value: 'White or black' },
+  { label: 'Print', value: 'Black, white, or blue ink' },
+  { label: 'Mark', value: 'IT logo, lower right' },
+  { label: 'Edition', value: `${EDITION_SIZE} pieces + matching NFT` },
   { label: 'Care', value: 'Cold wash, low tumble' },
 ]
 
+/** Drop 001 lineup: Tee + Hoodie. */
 export const products: Product[] = [
   {
-    id: 'matrix-tee-white',
-    name: 'Matrix Tee',
-    color: 'White',
-    price: 72,
+    id: 'matrix-tee',
+    name: 'Tee',
+    color: 'White / Black',
+    price: 35,
     category: 'tees',
     family: 'matrix-tee',
     sku: '0x01',
     swatch: '#F5F5F5',
-    status: 'Short run',
+    status: `Edition ${EDITION_SIZE}`,
     low: true,
-    blurb:
-      'The Lisbon piece. Black block on white cotton — one full line, then the lower half sliced and stacked.',
+    blurb: 'Tee. Stacked-slice DECENTRALIZED back print.',
     fitNote: 'Boxy fit. Dropped shoulder.',
     specs: teeSpecs,
     sizes: ['S', 'M', 'L', 'XL'],
     chart: 'tee',
-    art: 'photo',
-    image: '/print-detail.webp',
-    focus: 'center 42%',
+    art: 'tee',
     fill: '#F5F5F5',
     echo: '#050505',
     rib: '#E4E4E4',
   },
   {
-    id: 'matrix-tee-black',
-    name: 'Matrix Tee',
-    color: 'Matte Black',
-    price: 72,
-    category: 'tees',
-    family: 'matrix-tee',
-    sku: '0x02',
-    swatch: '#0A0A0A',
-    status: 'Drop 001',
-    low: false,
-    blurb:
-      'Matte black cloth, white print. The same block, reversed, so the slices read like a scan.',
-    fitNote: 'Boxy fit. Dropped shoulder.',
-    specs: teeSpecs,
-    sizes: ['S', 'M', 'L', 'XL'],
-    chart: 'tee',
-    art: 'photo',
-    image: '/tee-black.webp',
-    focus: 'center',
-    fill: '#0A0A0A',
-    echo: '#F5F5F5',
-    rib: '#1A1A1A',
-  },
-  {
-    id: 'matrix-tee-ash',
-    name: 'Matrix Tee',
-    color: 'Washed Ash',
-    price: 72,
-    category: 'tees',
-    family: 'matrix-tee',
-    sku: '0x03',
-    swatch: '#BDBDBD',
-    status: 'Drop 001',
-    low: false,
-    blurb:
-      'Washed ash grey. Black block, no second color. The arches stay hard against the cloth.',
-    fitNote: 'Boxy fit. Dropped shoulder.',
-    specs: teeSpecs,
-    sizes: ['S', 'M', 'L', 'XL'],
-    chart: 'tee',
-    art: 'photo',
-    image: '/tee-ash.webp',
-    focus: 'center',
-    fill: '#C8C8C8',
-    echo: '#050505',
-    rib: '#B0B0B0',
-  },
-  {
-    id: 'matrix-tee-signal',
-    name: 'Matrix Tee',
-    color: 'Signal',
-    price: 78,
-    category: 'tees',
-    family: 'matrix-tee',
-    sku: '0x04',
-    swatch: '#B8FF00',
-    status: 'Limited',
-    low: true,
-    signal: true,
-    blurb:
-      'Washed charcoal, signal-lime print. One edition in the run that steps off black and white.',
-    fitNote: 'Boxy fit. Dropped shoulder.',
-    specs: teeSpecs,
-    sizes: ['S', 'M', 'L', 'XL'],
-    chart: 'tee',
-    art: 'photo',
-    image: '/tee-signal.webp',
-    focus: 'center',
-    fill: '#2A2A2A',
-    echo: '#B8FF00',
-    rib: '#1A1A1A',
-  },
-  {
-    id: 'hoodie-black',
-    name: 'Heavyweight Hoodie',
-    color: 'Jet Black',
-    price: 168,
+    id: 'matrix-hoodie',
+    name: 'Hoodie',
+    color: 'White / Black',
+    price: 79,
     category: 'hoodies',
     family: 'matrix-hoodie',
-    sku: '0x05',
+    sku: '0x02',
     swatch: '#0A0A0A',
-    status: 'Short run',
+    status: `Edition ${EDITION_SIZE}`,
     low: true,
-    blurb:
-      '460 GSM jet-black fleece. White block across the back. Hood, rib cuffs, rib hem.',
+    blurb: 'Hoodie. Same stacked-slice graphic on heavy fleece.',
     fitNote: 'Boxy fit. Heavy fleece.',
     specs: hoodieSpecs,
     sizes: ['S', 'M', 'L', 'XL'],
     chart: 'hoodie',
-    art: 'photo',
-    image: '/hoodie-black.webp',
-    focus: 'center',
+    art: 'hoodie',
     fill: '#0A0A0A',
     echo: '#F5F5F5',
     rib: '#161616',
@@ -213,6 +167,32 @@ export function familyOf(product: Product) {
   return products.filter((item) => item.family === product.family)
 }
 
+export function getBaseColor(id: BaseColorId) {
+  return BASE_COLORS.find((color) => color.id === id) ?? BASE_COLORS[0]
+}
+
+export function getPrintColor(id: string) {
+  return PRINT_COLORS.find((color) => color.id === id) ?? PRINT_COLORS[0]
+}
+
+/** White body → no white print; black body → no black print. */
+export function printColorsForBase(baseId: BaseColorId): PrintColor[] {
+  return PRINT_COLORS.filter((color) => color.id !== baseId)
+}
+
+export function defaultPrintForBase(baseId: BaseColorId): PrintColor {
+  const options = printColorsForBase(baseId)
+  return options.find((color) => color.id === (baseId === 'white' ? 'black' : 'white')) ?? options[0]
+}
+
 export function formatPrice(amount: number) {
   return `$${amount}`
+}
+
+export function formatConfiguration(
+  productName: string,
+  base: BaseColor,
+  print: PrintColor,
+) {
+  return `${productName} / ${base.name} body / ${print.name} print`
 }
