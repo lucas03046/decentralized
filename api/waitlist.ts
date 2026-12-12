@@ -1,4 +1,5 @@
 import { createHash } from 'node:crypto'
+import type { VercelRequest, VercelResponse } from '@vercel/node'
 import pg from 'pg'
 
 export const config = {
@@ -23,13 +24,6 @@ type Body = {
 const hits = new Map<string, number[]>()
 const cache = globalThis as unknown as { waitlistPool?: pg.Pool; waitlistReady?: Promise<void> }
 
-function json(status: number, payload: Record<string, unknown>) {
-  return new Response(JSON.stringify(payload), {
-    status,
-    headers: { 'content-type': 'application/json; charset=utf-8' },
-  })
-}
-
 function isValidEmail(email: string) {
   return email.length <= MAX_EMAIL && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)
 }
@@ -41,6 +35,10 @@ function trimField(value: unknown, max: number) {
   return next.slice(0, max)
 }
 
+function headerValue(value: string | string[] | undefined) {
+  return Array.isArray(value) ? value[0] : value
+}
+
 function rateLimited(key: string) {
   const now = Date.now()
   const recent = (hits.get(key) ?? []).filter((at) => now - at < RATE_WINDOW_MS)
@@ -49,37 +47,46 @@ function rateLimited(key: string) {
   return recent.length > RATE_MAX
 }
 
-function clientKey(request: Request) {
+function clientKey(req: VercelRequest) {
   const raw =
-    request.headers.get('x-real-ip') ||
-    request.headers.get('cf-connecting-ip') ||
-    request.headers.get('x-vercel-forwarded-for') ||
-    request.headers.get('x-forwarded-for')?.split(',')[0]?.trim() ||
+    headerValue(req.headers['x-real-ip']) ||
+    headerValue(req.headers['cf-connecting-ip']) ||
+    headerValue(req.headers['x-vercel-forwarded-for']) ||
+    headerValue(req.headers['x-forwarded-for'])?.split(',')[0]?.trim() ||
+    req.socket?.remoteAddress ||
     'unknown'
   return createHash('sha256').update(raw).digest('hex').slice(0, 32)
 }
 
-async function ensureSchema(pool: pg.Pool) {
+function pool() {
+  const databaseUrl = process.env.DATABASE_URL?.trim() ?? ''
+  if (!databaseUrl) {
+    throw new Error('DATABASE_URL missing')
+  }
+  cache.waitlistPool ??= new pg.Pool({
+    connectionString: databaseUrl,
+    max: 3,
+    ssl: databaseUrl.includes('sslmode=disable') ? undefined : { rejectUnauthorized: false },
+  })
+  return cache.waitlistPool
+}
+
+async function ensureSchema(db: pg.Pool) {
   if (cache.waitlistReady) {
     await cache.waitlistReady
     return
   }
   cache.waitlistReady = (async () => {
-    const client = await pool.connect()
-    try {
-      await client.query(
-        `create table if not exists waitlist_entries (
-          id bigserial primary key,
-          email text not null,
-          source text not null,
-          item text,
-          size text,
-          submitted_at timestamptz not null default now()
-        )`,
-      )
-    } finally {
-      client.release()
-    }
+    await db.query(
+      `create table if not exists waitlist_entries (
+        id bigserial primary key,
+        email text not null,
+        source text not null,
+        item text,
+        size text,
+        submitted_at timestamptz not null default now()
+      )`,
+    )
   })().catch((error: unknown) => {
     cache.waitlistReady = undefined
     throw error
@@ -107,26 +114,30 @@ async function notifyTelegram(text: string) {
   }
 }
 
-export default async function handler(request: Request): Promise<Response> {
+export default async function handler(req: VercelRequest, res: VercelResponse) {
   try {
-    if (request.method !== 'POST') {
-      return json(405, { error: 'Method not allowed' })
+    if (req.method !== 'POST') {
+      return res.status(405).json({ error: 'Method not allowed' })
     }
 
-    const site = request.headers.get('sec-fetch-site')
+    const site = headerValue(req.headers['sec-fetch-site'])
     if (site && site !== 'same-origin' && site !== 'none') {
-      return json(403, { error: 'Forbidden' })
+      return res.status(403).json({ error: 'Forbidden' })
     }
 
-    if (rateLimited(clientKey(request))) {
-      return json(429, { error: 'Too many requests. Try again shortly.' })
+    if (rateLimited(clientKey(req))) {
+      return res.status(429).json({ error: 'Too many requests. Try again shortly.' })
     }
 
+    const rawBody = req.body
     let body: Body
     try {
-      body = (await request.json()) as Body
+      body =
+        typeof rawBody === 'string'
+          ? (JSON.parse(rawBody) as Body)
+          : ((rawBody ?? {}) as Body)
     } catch {
-      return json(400, { error: 'Invalid JSON' })
+      return res.status(400).json({ error: 'Invalid JSON' })
     }
 
     const email = trimField(body.email, MAX_EMAIL) ?? ''
@@ -135,27 +146,21 @@ export default async function handler(request: Request): Promise<Response> {
     const size = trimField(body.size, MAX_SIZE)
 
     if (!isValidEmail(email)) {
-      return json(400, { error: 'Enter a valid email.' })
+      return res.status(400).json({ error: 'Enter a valid email.' })
     }
     if (!source) {
-      return json(400, { error: 'Missing source.' })
+      return res.status(400).json({ error: 'Missing source.' })
     }
 
-    const databaseUrl = process.env.DATABASE_URL?.trim() ?? ''
-    if (!databaseUrl) {
-      console.error('[waitlist] DATABASE_URL missing')
-      return json(500, { error: 'Database is not configured.' })
-    }
-
-    cache.waitlistPool ??= new pg.Pool({ connectionString: databaseUrl, max: 3 })
-    await ensureSchema(cache.waitlistPool)
+    const db = pool()
+    await ensureSchema(db)
 
     const submittedAt =
       typeof body.submittedAt === 'string' && body.submittedAt
         ? body.submittedAt.slice(0, 40)
         : new Date().toISOString()
 
-    await cache.waitlistPool.query(
+    await db.query(
       `insert into waitlist_entries (email, source, item, size, submitted_at)
        values ($1, $2, $3, $4, $5::timestamptz)`,
       [email.toLowerCase(), source, item, size, submittedAt],
@@ -172,9 +177,9 @@ export default async function handler(request: Request): Promise<Response> {
       console.error('[telegram] unexpected', error instanceof Error ? error.message : 'unknown')
     }
 
-    return json(200, { ok: true })
+    return res.status(200).json({ ok: true })
   } catch (error) {
     console.error('[waitlist] unhandled', error instanceof Error ? error.message : 'unknown')
-    return json(500, { error: 'Something went wrong. Try again.' })
+    return res.status(500).json({ error: 'Something went wrong. Try again.' })
   }
 }
