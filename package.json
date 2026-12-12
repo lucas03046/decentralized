@@ -7,7 +7,8 @@
     "dev": "tsx server/index.ts",
     "build": "tsc --noEmit && vite build && node scripts/migrate.mjs",
     "start": "NODE_ENV=production tsx server/index.ts",
-    "preview": "vite preview --host 127.0.0.1 --port 4318 --strictPort"
+    "preview": "vite preview --host 127.0.0.1 --port 4318 --strictPort",
+    "vercel-build": "tsc --noEmit && vite build && node scripts/migrate.mjs"
   },
   "dependencies": {
     "@electric-sql/pglite": "^0.6.3",
@@ -26,6 +27,7 @@
     "@types/pg": "^8.23.1",
     "@types/react": "^19.2.7",
     "@types/react-dom": "^19.2.3",
+    "@vercel/node": "^40.0.0",
     "@vitejs/plugin-react": "^5.1.1",
     "tailwindcss": "^4.1.17",
     "tsx": "^4.23.15",

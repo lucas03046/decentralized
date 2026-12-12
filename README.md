@@ -28,3 +28,13 @@ Signups `POST /api/waitlist` with JSON:
 ```
 
 Entries are stored in Postgres (PGlite locally). When `TELEGRAM_BOT_TOKEN` is set, each signup also messages `@lucasios` on Telegram. Without the token, the server logs a mock Telegram line instead.
+
+## Vercel + custom domain
+
+1. Import the GitHub repo in [Vercel](https://vercel.com/new) (or `npx vercel`).
+2. Set environment variables:
+   - `DATABASE_URL` — Postgres connection string (Neon / Supabase / Vercel Postgres)
+   - `DATABASE_URL_UNPOOLED` — optional direct URL for migrations
+   - `TELEGRAM_BOT_TOKEN` — for Telegram alerts to `@lucasios`
+3. Deploy. The Vite app is served from `dist`; `POST /api/waitlist` runs as a serverless function.
+4. In the Vercel project → **Settings → Domains**, add your domain and point DNS as shown (usually an `A`/`CNAME` record).

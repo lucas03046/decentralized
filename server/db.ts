@@ -17,9 +17,12 @@ export async function sql<T = Record<string, unknown>>(
 
   const building =
     process.env.npm_lifecycle_event === 'build' || process.env.NEXT_PHASE === 'phase-production-build'
-  if (published && !building) {
+  const onVercel = (process.env.VERCEL ?? '') !== ''
+  if ((published || onVercel) && !building) {
     throw new Error(
-      'DATABASE_URL is not set: declare the database in cursor-app.json and publish again',
+      onVercel
+        ? 'DATABASE_URL is not set: add a Postgres URL in the Vercel project env'
+        : 'DATABASE_URL is not set: declare the database in cursor-app.json and publish again',
     )
   }
 
