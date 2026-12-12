@@ -42,13 +42,11 @@ export function Hero({ onProgress, introNonce = 0 }: Props) {
       setPinned(false)
       setProgress(1)
       onProgressRef.current(1)
-      window.scrollTo({ top: 0, behavior: 'auto' })
       return () => window.removeEventListener('resize', readViewport)
     }
 
-    let frame = 0
     let introFrame = 0
-    let introFinished = false
+    let settled = false
     const startedAt = performance.now()
 
     const applyProgress = (next: number) => {
@@ -65,32 +63,18 @@ export function Hero({ onProgress, introNonce = 0 }: Props) {
     }
 
     const settleLanding = () => {
-      introFinished = true
+      if (settled) return
+      settled = true
       applyProgress(1)
       setPinned(false)
-      // Collapse the scroll runway so Shop sits right under the photo + waitlist.
+      // One reset after the runway collapses — never again on later scrolls.
       requestAnimationFrame(() => {
         window.scrollTo({ top: 0, behavior: 'auto' })
       })
     }
 
-    const measureFromScroll = () => {
-      const runway = runwayRef.current
-      if (!runway) return
-      const travel = runway.offsetHeight - window.innerHeight
-      const scrolled = Math.min(Math.max(-runway.getBoundingClientRect().top, 0), Math.max(travel, 0))
-      const next = travel > 0 ? scrolled / travel : 1
-      applyProgress(next)
-      if (next >= 0.995) settleLanding()
-    }
-
-    const onScroll = () => {
-      if (!introFinished) return
-      cancelAnimationFrame(frame)
-      frame = requestAnimationFrame(measureFromScroll)
-    }
-
     const runIntro = (now: number) => {
+      if (settled) return
       const t = clamp((now - startedAt) / INTRO_MS)
       const next = ease(t)
       applyProgress(next)
@@ -106,14 +90,10 @@ export function Hero({ onProgress, introNonce = 0 }: Props) {
     applyProgress(0)
     syncScrollToProgress(0)
     introFrame = requestAnimationFrame(runIntro)
-    window.addEventListener('scroll', onScroll, { passive: true })
-    window.addEventListener('resize', onScroll)
 
     return () => {
-      cancelAnimationFrame(frame)
       cancelAnimationFrame(introFrame)
-      window.removeEventListener('scroll', onScroll)
-      window.removeEventListener('resize', onScroll)
+      settled = true
       window.removeEventListener('resize', readViewport)
     }
   }, [reduce, introNonce])
