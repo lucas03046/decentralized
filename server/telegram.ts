@@ -1,5 +1,6 @@
-/** Prefer TELEGRAM_CHAT_ID (numeric). @username only works for public channels. */
+/** Prefer TELEGRAM_CHAT_ID (numeric). Fallback @lucasios only works if it resolves. */
 const DEFAULT_CHAT = '@lucasios'
+const BOT_HANDLE = '@decentralizeed_bot'
 
 export async function notifyTelegram(text: string): Promise<void> {
   const token = process.env.TELEGRAM_BOT_TOKEN?.trim() ?? ''
@@ -23,10 +24,9 @@ export async function notifyTelegram(text: string): Promise<void> {
   if (!response.ok) {
     const body = await response.text().catch(() => '')
     console.error('[telegram] send failed', response.status, body.slice(0, 400))
-    // Surface common misconfig: user @username is not a valid private chat target
     if (body.includes('chat not found') || response.status === 400) {
       console.error(
-        '[telegram] Tip: set TELEGRAM_CHAT_ID to your numeric id. Open the bot, send /start, then open https://api.telegram.org/bot<TOKEN>/getUpdates and copy message.chat.id',
+        `[telegram] Tip: open ${BOT_HANDLE}, send /start, then set TELEGRAM_CHAT_ID from getUpdates (message.chat.id).`,
       )
     }
   } else {
