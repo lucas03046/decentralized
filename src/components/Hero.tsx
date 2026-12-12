@@ -48,28 +48,26 @@ export function Hero({ onProgress, introNonce = 0 }: Props) {
     let introFrame = 0
     let settled = false
     const startedAt = performance.now()
+    const previousOverflow = document.documentElement.style.overflow
+
+    const lockTop = () => {
+      window.scrollTo({ top: 0, left: 0, behavior: 'auto' })
+    }
 
     const applyProgress = (next: number) => {
       setProgress(next)
       onProgressRef.current(next)
     }
 
-    const syncScrollToProgress = (next: number) => {
-      const runway = runwayRef.current
-      if (!runway) return
-      const travel = Math.max(runway.offsetHeight - window.innerHeight, 0)
-      if (travel <= 0) return
-      window.scrollTo({ top: travel * next, behavior: 'auto' })
-    }
-
     const settleLanding = () => {
       if (settled) return
       settled = true
+      document.documentElement.style.overflow = previousOverflow
       applyProgress(1)
       setPinned(false)
-      // One reset after the runway collapses — never again on later scrolls.
+      // Keep the landing frame at the top after the runway collapses.
       requestAnimationFrame(() => {
-        window.scrollTo({ top: 0, behavior: 'auto' })
+        lockTop()
       })
     }
 
@@ -78,7 +76,7 @@ export function Hero({ onProgress, introNonce = 0 }: Props) {
       const t = clamp((now - startedAt) / INTRO_MS)
       const next = ease(t)
       applyProgress(next)
-      syncScrollToProgress(next)
+      lockTop()
       if (t < 1) {
         introFrame = requestAnimationFrame(runIntro)
         return
@@ -86,14 +84,19 @@ export function Hero({ onProgress, introNonce = 0 }: Props) {
       settleLanding()
     }
 
+    if ('scrollRestoration' in history) {
+      history.scrollRestoration = 'manual'
+    }
+    document.documentElement.style.overflow = 'hidden'
     setPinned(true)
     applyProgress(0)
-    syncScrollToProgress(0)
+    lockTop()
     introFrame = requestAnimationFrame(runIntro)
 
     return () => {
       cancelAnimationFrame(introFrame)
       settled = true
+      document.documentElement.style.overflow = previousOverflow
       window.removeEventListener('resize', readViewport)
     }
   }, [reduce, introNonce])

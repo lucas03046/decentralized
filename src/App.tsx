@@ -21,6 +21,13 @@ export default function App() {
   }
 
   useEffect(() => {
+    if ('scrollRestoration' in history) {
+      history.scrollRestoration = 'manual'
+    }
+    window.scrollTo({ top: 0, left: 0, behavior: 'auto' })
+  }, [])
+
+  useEffect(() => {
     document.body.style.overflow = activeId ? 'hidden' : ''
     return () => {
       document.body.style.overflow = ''
@@ -47,11 +54,8 @@ export default function App() {
       >
         Skip to Drop 001
       </a>
-      <div
-        className="fixed inset-x-0 top-0 z-50"
-        style={{ opacity: chrome, pointerEvents: chrome > 0.9 ? 'auto' : 'none' }}
-      >
-        <Header onHome={replayIntro} />
+      <div className="fixed inset-x-0 top-0 z-50">
+        <Header onHome={replayIntro} chrome={chrome} />
       </div>
       <div className={activeId ? 'pointer-events-none' : undefined} aria-hidden={activeId ? true : undefined}>
         <main>
