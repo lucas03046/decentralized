@@ -84,12 +84,21 @@ export async function submitWaitlist(input: {
       body: JSON.stringify(payload),
     })
     if (!response.ok) {
-      const data = (await response.json().catch(() => null)) as {
-        error?: string | { message?: string; code?: string }
-      } | null
+      const raw = await response.text().catch(() => '')
+      let parsed: { error?: string | { message?: string; code?: string } } | null = null
+      try {
+        parsed = raw ? (JSON.parse(raw) as { error?: string | { message?: string; code?: string } }) : null
+      } catch {
+        parsed = null
+      }
+      const fromJson = readErrorMessage(parsed?.error)
+      if (fromJson) return { ok: false, error: fromJson }
+      if (/function_invocation_failed|server error has occurred/i.test(raw)) {
+        return { ok: false, error: 'Signup service is restarting. Try again in a minute.' }
+      }
       return {
         ok: false,
-        error: readErrorMessage(data?.error) || 'The list didn’t take that. Try again in a moment.',
+        error: 'The list didn’t take that. Try again in a moment.',
       }
     }
     persist(payload)
