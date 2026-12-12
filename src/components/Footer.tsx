@@ -1,6 +1,5 @@
 import { eyebrow } from '../lib/styles'
 import type { FilterId } from '../data/products'
-import { LogoMark } from './LogoMark'
 
 type Props = {
   onBrowse: (category: FilterId) => void
@@ -16,10 +15,7 @@ export function Footer({ onBrowse }: Props) {
   const year = new Date().getFullYear()
   return (
     <footer className="bg-ink text-bone">
-      <div className="grid gap-10 px-5 py-14 md:grid-cols-2 md:px-8 lg:grid-cols-3">
-        <div>
-          <LogoMark className="block h-16 w-auto text-bone" />
-        </div>
+      <div className="grid gap-10 px-5 py-14 md:grid-cols-2 md:px-8">
         <div>
           <h2 className={eyebrow}>Shop</h2>
           <ul className="mt-4 space-y-2">
@@ -36,7 +32,7 @@ export function Footer({ onBrowse }: Props) {
             ))}
           </ul>
         </div>
-        <div>
+        <div className="md:justify-self-end md:self-end">
           <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-bone/45">
             © {year} DECENTRALIZED
           </p>
