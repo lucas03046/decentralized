@@ -2,7 +2,6 @@ import { createHash } from 'node:crypto'
 import pg from 'pg'
 
 export const config = {
-  runtime: 'nodejs',
   maxDuration: 15,
 }
 
