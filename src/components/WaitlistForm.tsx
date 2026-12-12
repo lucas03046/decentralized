@@ -156,10 +156,10 @@ export function WaitlistForm({
         <p
           role="alert"
           className={`mt-3 font-mono text-[11px] uppercase tracking-[0.12em] ${
-            appearance === 'product' ? 'text-crimson' : ''
+            appearance === 'product' ? 'text-crimson' : 'text-bone/80'
           }`}
         >
-          {error}
+          {typeof error === 'string' ? error : 'Something went wrong. Try again.'}
         </p>
       )}
     </form>

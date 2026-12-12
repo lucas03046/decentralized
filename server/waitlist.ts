@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto'
 import { sql } from './db'
 import { notifyTelegram } from './telegram'
 
@@ -18,7 +19,7 @@ type WaitlistBody = {
 
 type WaitlistResult =
   | { ok: true }
-  | { ok: false; status: 400 | 403 | 429; error: string }
+  | { ok: false; status: 400 | 403 | 429 | 500; error: string }
 
 const hits = new Map<string, number[]>()
 
@@ -35,6 +36,12 @@ function trimField(value: unknown, max: number): string | null {
   const next = value.trim()
   if (!next) return null
   return next.slice(0, max)
+}
+
+/** Hash the client key so spoofable headers are not used as plain rate-limit buckets. */
+export function clientRateKey(parts: Array<string | undefined>) {
+  const raw = parts.filter(Boolean).join('|') || 'unknown'
+  return createHash('sha256').update(raw).digest('hex').slice(0, 32)
 }
 
 function rateLimited(key: string) {
@@ -77,11 +84,16 @@ export async function processWaitlist(
       ? body.submittedAt.slice(0, 40)
       : new Date().toISOString()
 
-  await sql(
-    `insert into waitlist_entries (email, source, item, size, submitted_at)
-     values ($1, $2, $3, $4, $5::timestamptz)`,
-    [email.toLowerCase(), source, item, size, submittedAt],
-  )
+  try {
+    await sql(
+      `insert into waitlist_entries (email, source, item, size, submitted_at)
+       values ($1, $2, $3, $4, $5::timestamptz)`,
+      [email.toLowerCase(), source, item, size, submittedAt],
+    )
+  } catch (error) {
+    console.error('[waitlist] insert failed', error instanceof Error ? error.message : 'unknown')
+    return { ok: false, status: 500, error: 'Could not save signup. Try again in a moment.' }
+  }
 
   const lines = [
     'Drop 001 waitlist',
@@ -95,8 +107,7 @@ export async function processWaitlist(
   try {
     await notifyTelegram(lines.join('\n'))
   } catch (error) {
-    console.error('[telegram] unexpected')
-    void error
+    console.error('[telegram] unexpected', error instanceof Error ? error.message : 'unknown')
   }
 
   return { ok: true }

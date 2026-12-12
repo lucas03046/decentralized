@@ -4,12 +4,18 @@ import pg from 'pg'
 
 const databaseUrl = process.env.DATABASE_URL?.trim() ?? ''
 const published = (process.env.CURSOR_APP_ID?.trim() ?? '') !== ''
-const cache = globalThis as unknown as { dbPool?: pg.Pool; dbLocal?: Promise<PGlite> }
+const cache = globalThis as unknown as {
+  dbPool?: pg.Pool
+  dbLocal?: Promise<PGlite>
+  schemaReady?: Promise<void>
+}
 
 export async function sql<T = Record<string, unknown>>(
   text: string,
   params: unknown[] = [],
 ): Promise<T[]> {
+  await ensureSchema()
+
   if (databaseUrl !== '') {
     cache.dbPool ??= new pg.Pool({ connectionString: databaseUrl, max: 5 })
     return (await cache.dbPool.query(text, params)).rows as T[]
@@ -31,6 +37,48 @@ export async function sql<T = Record<string, unknown>>(
     throw error
   })
   return (await (await cache.dbLocal).query<T>(text, params)).rows
+}
+
+async function ensureSchema() {
+  if (cache.schemaReady) {
+    await cache.schemaReady
+    return
+  }
+
+  cache.schemaReady = (async () => {
+    if (databaseUrl !== '') {
+      cache.dbPool ??= new pg.Pool({ connectionString: databaseUrl, max: 5 })
+      const client = await cache.dbPool.connect()
+      try {
+        await client.query(
+          `create table if not exists waitlist_entries (
+            id bigserial primary key,
+            email text not null,
+            source text not null,
+            item text,
+            size text,
+            submitted_at timestamptz not null default now()
+          )`,
+        )
+        await client.query(
+          `create index if not exists waitlist_entries_email_idx on waitlist_entries (email)`,
+        )
+        await client.query(
+          `create index if not exists waitlist_entries_submitted_at_idx on waitlist_entries (submitted_at desc)`,
+        )
+      } finally {
+        client.release()
+      }
+      return
+    }
+
+    // Local PGlite path applies migrations in startLocal().
+  })().catch((error: unknown) => {
+    cache.schemaReady = undefined
+    throw error
+  })
+
+  await cache.schemaReady
 }
 
 async function startLocal(): Promise<PGlite> {

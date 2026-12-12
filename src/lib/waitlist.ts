@@ -84,10 +84,12 @@ export async function submitWaitlist(input: {
       body: JSON.stringify(payload),
     })
     if (!response.ok) {
-      const data = (await response.json().catch(() => null)) as { error?: string } | null
+      const data = (await response.json().catch(() => null)) as {
+        error?: string | { message?: string; code?: string }
+      } | null
       return {
         ok: false,
-        error: data?.error || 'The list didn’t take that. Try again in a moment.',
+        error: readErrorMessage(data?.error) || 'The list didn’t take that. Try again in a moment.',
       }
     }
     persist(payload)
@@ -149,4 +151,13 @@ function isPayload(value: unknown): value is WaitlistPayload {
     typeof entry.source === 'string' &&
     typeof entry.submittedAt === 'string'
   )
+}
+
+function readErrorMessage(error: unknown) {
+  if (typeof error === 'string' && error.trim()) return error
+  if (error && typeof error === 'object') {
+    const message = (error as { message?: unknown }).message
+    if (typeof message === 'string' && message.trim()) return message
+  }
+  return ''
 }
