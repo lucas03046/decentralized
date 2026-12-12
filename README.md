@@ -27,7 +27,13 @@ Signups `POST /api/waitlist` with JSON:
 }
 ```
 
-Entries are stored in Postgres (PGlite locally). When `TELEGRAM_BOT_TOKEN` is set, each signup also messages `@lucasios` on Telegram. Without the token, the server logs a mock Telegram line instead.
+Entries are stored in Postgres (PGlite locally). When `TELEGRAM_BOT_TOKEN` is set, each signup also messages Telegram. Without the token, the server logs a mock line instead.
+
+**Telegram setup**
+1. Create a bot with [@BotFather](https://t.me/BotFather), copy the token → `TELEGRAM_BOT_TOKEN`.
+2. Open your bot in Telegram and send `/start` (required once).
+3. Open `https://api.telegram.org/bot<TOKEN>/getUpdates`, find `message.chat.id` (a number like `123456789`).
+4. Set that number as `TELEGRAM_CHAT_ID`. Do not use `@username` for private DMs — the Bot API only accepts `@channelusername` for public channels.
 
 ## Vercel + custom domain
 
