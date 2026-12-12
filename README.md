@@ -27,13 +27,13 @@ Signups `POST /api/waitlist` with JSON:
 }
 ```
 
-Entries are stored in Postgres (PGlite locally). When `TELEGRAM_BOT_TOKEN` is set, each signup also messages Telegram. Without the token, the server logs a mock line instead.
+Entries are stored in Postgres (PGlite locally). When both `TELEGRAM_BOT_TOKEN` and `TELEGRAM_CHAT_ID` are set, each signup also messages that chat. Otherwise Telegram is skipped.
 
 **Telegram setup**
-1. Bot: [@decentralizeed_bot](https://t.me/decentralizeed_bot) — token → `TELEGRAM_BOT_TOKEN`.
-2. Open the bot and send `/start` (required once).
-3. Open `https://api.telegram.org/bot<TOKEN>/getUpdates`, find `message.chat.id` (a number like `123456789`).
-4. Set that number as `TELEGRAM_CHAT_ID`. Private DMs need the numeric id, not `@username`.
+1. Create a bot with BotFather and set `TELEGRAM_BOT_TOKEN`.
+2. Open your bot, send `/start` once.
+3. Call `getUpdates` on the Bot API, copy `message.chat.id`.
+4. Set that number as `TELEGRAM_CHAT_ID`. Both secrets are required — there is no default recipient.
 
 ## Vercel + custom domain
 
@@ -41,6 +41,6 @@ Entries are stored in Postgres (PGlite locally). When `TELEGRAM_BOT_TOKEN` is se
 2. Set environment variables:
    - `DATABASE_URL` — Postgres connection string (Neon / Supabase / Vercel Postgres)
    - `DATABASE_URL_UNPOOLED` — optional direct URL for migrations
-   - `TELEGRAM_BOT_TOKEN` — for Telegram alerts to `@lucasios`
+   - `TELEGRAM_BOT_TOKEN` and `TELEGRAM_CHAT_ID` — for signup alerts
 3. Deploy. The Vite app is served from `dist`; `POST /api/waitlist` runs as a serverless function.
 4. In the Vercel project → **Settings → Domains**, add your domain and point DNS as shown (usually an `A`/`CNAME` record).
